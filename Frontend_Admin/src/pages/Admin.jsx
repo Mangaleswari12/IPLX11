@@ -323,7 +323,7 @@ function Admin() {
       title: 'Total Teams',
       count: teams.length,
       icon: faTrophy,
-      color: 'blue',
+      color: 'purple',
       link: '/teams',
       action: 'View Teams'
     },
@@ -331,7 +331,7 @@ function Admin() {
       title: 'Total Matches',
       count: matches.length,
       icon: faCalendarDays,
-      color: 'orange',
+      color: 'purple',
       link: '/matches',
       action: 'View Matches'
     },
@@ -339,7 +339,7 @@ function Admin() {
       title: 'Registered Users',
       count: users.length,
       icon: faUsers,
-      color: 'green',
+      color: 'purple',
       link: '#admin-users',
       action: 'View Users'
     }

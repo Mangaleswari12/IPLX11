@@ -5677,7 +5677,7 @@ body.light-theme .compare-score-card h2 {
 }
 
 .admin-stat-indicator {
-  color: var(--success);
+  color: var(--secondary);
   font-size: 12px;
 }
 
@@ -5696,11 +5696,7 @@ body.light-theme .compare-score-card h2 {
 
 .admin-stat-card > a,
 .admin-stat-action {
-  display: inline-block;
-  color: var(--primary);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 800;
+  color: #f5c542 !important;
 }
 
 .admin-stat-card > a:hover {
@@ -5805,6 +5801,7 @@ body.light-theme .compare-score-card h2 {
 .admin-action-icon {
   font-size: 30px;
   margin-bottom: 17px;
+  color: #a78bfa;
 }
 
 .admin-action-card h3 {
