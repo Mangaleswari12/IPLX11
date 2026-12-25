@@ -11709,3 +11709,194 @@ body.light-theme {
   }
 
 }
+/* =========================================
+   TEAMS SEARCH INPUT - ICON ALIGNMENT FIX
+========================================= */
+
+.teams-controls .teams-search {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 2 1 280px;
+  min-width: 220px;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.teams-controls .teams-search > svg {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 2;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+.teams-controls .teams-search input {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0 16px 0 43px !important;
+  margin: 0 !important;
+  border-radius: 10px !important;
+  outline: none;
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 600px) {
+  .teams-controls .teams-search {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+}
+/* =========================================
+   PLAYERS SEARCH INPUT FIX
+========================================= */
+
+.player-filters .players-search {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 2 1 280px;
+  min-width: 220px;
+  height: 48px;
+  box-sizing: border-box;
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--card-bg, #ffffff);
+  border: 1px solid var(--border-color, #dce1eb);
+}
+
+.player-filters .players-search > svg {
+  position: absolute !important;
+  left: 16px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  z-index: 2;
+  font-size: 15px;
+  pointer-events: none;
+  color: var(--text-color, #526078);
+}
+
+.player-filters .players-search input {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  padding: 0 16px 0 43px !important;
+  margin: 0 !important;
+  border: none !important;
+  border-radius: 10px !important;
+  outline: none !important;
+  background: transparent !important;
+  color: var(--text-color, #202b40) !important;
+  font-size: 14px;
+}
+
+.player-filters .players-search input::placeholder {
+  color: var(--text-color, #7b8495);
+  opacity: 0.65;
+}
+
+@media (max-width: 600px) {
+  .player-filters .players-search {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+}
+/* =========================================
+   PLAYERS SEARCH - DARK & LIGHT THEME
+========================================= */
+
+/* COMMON SEARCH BOX */
+.player-filters .players-search {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  flex: 1 1 280px;
+  min-width: 220px;
+  height: 48px;
+  border-radius: 10px;
+  border: 1px solid;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+.player-filters .players-search svg {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  font-size: 15px;
+  pointer-events: none;
+}
+
+/* SEARCH INPUT */
+.player-filters .players-search input {
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  padding: 0 15px 0 42px !important;
+  margin: 0 !important;
+  border: none !important;
+  outline: none !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  font-size: 14px;
+}
+
+/* DARK THEME */
+body.dark-theme .player-filters .players-search {
+  background: #151c2b !important;
+  border-color: #39465e !important;
+}
+
+body.dark-theme .player-filters .players-search input {
+  color: #ffffff !important;
+}
+
+body.dark-theme .player-filters .players-search input::placeholder {
+  color: #aab4c5 !important;
+  opacity: 1;
+}
+
+body.dark-theme .player-filters .players-search svg {
+  color: #aab4c5 !important;
+}
+
+/* LIGHT THEME */
+body.light-theme .player-filters .players-search {
+  background: #ffffff !important;
+  border-color: #dce2ee !important;
+}
+
+body.light-theme .player-filters .players-search input {
+  color: #202b40 !important;
+}
+
+body.light-theme .player-filters .players-search input::placeholder {
+  color: #68758b !important;
+  opacity: 1;
+}
+
+body.light-theme .player-filters .players-search svg {
+  color: #68758b !important;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 600px) {
+  .player-filters .players-search {
+    width: 100%;
+    min-width: 0;
+    flex: 1 1 100%;
+  }
+}

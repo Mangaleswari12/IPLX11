@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faMagnifyingGlass } from '@fortawesome/free-solid-svg-icons'
 
 function Players() {
   const { players } = usePlayers()
@@ -48,10 +50,10 @@ function Players() {
 
     switch (sortBy) {
       case 'name-asc':
-  return (a.name || '').localeCompare(b.name || '')
+        return (a.name || '').localeCompare(b.name || '')
 
-case 'name-desc':
-  return (b.name || '').localeCompare(a.name || '')
+      case 'name-desc':
+        return (b.name || '').localeCompare(a.name || '')
 
       case 'runs':
         return bRuns - aRuns
@@ -85,51 +87,72 @@ case 'name-desc':
   return (
     <div className="players-page">
 
+      {/* PAGE HEADING */}
       <div className="players-heading">
         <p>IPLX11 PLAYER CENTRE</p>
         <h1>IPL PLAYERS</h1>
         <span>Explore player profiles, teams and career performances.</span>
       </div>
 
+      {/* PLAYER FILTERS */}
       <div className="player-filters">
 
-        <input
-          type="text"
-          placeholder="Search players, countries, teams or roles..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        {/* SEARCH INPUT */}
+        <div className="players-search">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
 
+          <input
+            type="text"
+            placeholder="Search players, countries, teams or roles..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            aria-label="Search players"
+          />
+        </div>
+
+        {/* COUNTRY FILTER */}
         <select
           value={country}
           onChange={(e) => setCountry(e.target.value)}
         >
           <option value="All Countries">All Countries</option>
+
           {countries.map((item) => (
-            <option key={item} value={item}>{item}</option>
+            <option key={item} value={item}>
+              {item}
+            </option>
           ))}
         </select>
 
+        {/* ROLE FILTER */}
         <select
           value={role}
           onChange={(e) => setRole(e.target.value)}
         >
           <option value="All Roles">All Roles</option>
+
           {roles.map((item) => (
-            <option key={item} value={item}>{item}</option>
+            <option key={item} value={item}>
+              {item}
+            </option>
           ))}
         </select>
 
+        {/* TEAM FILTER */}
         <select
           value={team}
           onChange={(e) => setTeam(e.target.value)}
         >
           <option value="All Teams">All Teams</option>
+
           {teams.map((item) => (
-            <option key={item} value={item}>{item}</option>
+            <option key={item} value={item}>
+              {item}
+            </option>
           ))}
         </select>
 
+        {/* SORT FILTER */}
         <select
           value={sortBy}
           onChange={(e) => setSortBy(e.target.value)}
@@ -142,6 +165,7 @@ case 'name-desc':
           <option value="strikeRate">Highest Strike Rate</option>
         </select>
 
+        {/* RESET FILTERS */}
         {hasActiveFilters && (
           <button
             type="button"
@@ -154,14 +178,17 @@ case 'name-desc':
 
       </div>
 
+      {/* RESULTS HEADING */}
       <div className="players-results-heading">
         <h2>Explore Players</h2>
         <span>{sortedPlayers.length} players found</span>
       </div>
 
+      {/* PLAYERS GRID */}
       <div className="players-grid">
 
         {sortedPlayers.length > 0 ? (
+
           sortedPlayers.map((player) => {
             const iplBatting = player.stats?.ipl?.batting
 
@@ -172,6 +199,7 @@ case 'name-desc':
                 key={player.id}
               >
 
+                {/* PLAYER IMAGE */}
                 <div className="player-image">
                   <img
                     src={player.image}
@@ -180,18 +208,24 @@ case 'name-desc':
                   />
                 </div>
 
+                {/* PLAYER INFORMATION */}
                 <div className="player-info">
 
                   <h2>{player.name}</h2>
+
                   <p>{player.country}</p>
+
                   <span>{player.role}</span>
 
+                  {/* PLAYER DETAILS */}
                   <div className="player-details">
                     <span>Jersey: {player.jersey ?? '-'}</span>
                     <span>{player.team || '-'}</span>
                   </div>
 
+                  {/* IPL STATS */}
                   <div className="player-ipl-stats">
+
                     <div>
                       <span>IPL Runs</span>
                       <strong>
@@ -201,15 +235,21 @@ case 'name-desc':
 
                     <div>
                       <span>IPL Average</span>
-                      <strong>{iplBatting?.average ?? '-'}</strong>
+                      <strong>
+                        {iplBatting?.average ?? '-'}
+                      </strong>
                     </div>
 
                     <div>
                       <span>IPL Strike Rate</span>
-                      <strong>{iplBatting?.strikeRate ?? '-'}</strong>
+                      <strong>
+                        {iplBatting?.strikeRate ?? '-'}
+                      </strong>
                     </div>
+
                   </div>
 
+                  {/* VIEW PROFILE */}
                   <div className="player-view-profile">
                     View Full Profile →
                   </div>
@@ -219,7 +259,10 @@ case 'name-desc':
               </Link>
             )
           })
+
         ) : (
+
+          /* NO PLAYERS FOUND */
           <div className="no-players">
             <h2>No Players Found!</h2>
             <p>Try changing your search or filters.</p>
@@ -232,6 +275,7 @@ case 'name-desc':
               Clear All Filters
             </button>
           </div>
+
         )}
 
       </div>
