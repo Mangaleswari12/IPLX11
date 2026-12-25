@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayers } from '../context/PlayerContext'
+import NewsCarousel from '../components/NewsCarousel'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import {
   faBaseballBatBall,
@@ -338,6 +339,7 @@ function Home() {
 
         </div>
       </section>
+         <NewsCarousel />
 
       {/* TEAMS SECTION */}
       <section className="iplx-home-teams-section">
