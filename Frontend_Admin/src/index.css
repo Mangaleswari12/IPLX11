@@ -12770,3 +12770,177 @@ body.light-theme .admin-form-grid select option {
 .add-match-btn:active {
   transform: scale(0.97);
 }
+.admin-player-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-player-search > svg {
+  position: absolute;
+  left: 14px;
+  color: #888;
+  pointer-events: none;
+}
+
+.admin-player-search input {
+  width: 100%;
+  padding-left: 42px !important;
+  box-sizing: border-box;
+}
+.admin-match-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.admin-match-search > svg {
+  position: absolute;
+  left: 14px;
+  color: #888;
+  pointer-events: none;
+}
+
+.admin-match-search input {
+  width: 100%;
+  padding-left: 42px !important;
+  box-sizing: border-box;
+}
+/* FINAL ADMIN PASSWORD EYE COLOR FIX */
+
+.auth-modal button.auth-password-toggle {
+  color: #ffffff !important;
+}
+
+.auth-modal button.auth-password-toggle svg,
+.auth-modal button.auth-password-toggle svg path {
+  color: #ffffff !important;
+  fill: currentColor !important;
+}
+
+.auth-modal button.auth-password-toggle:hover {
+  color: #f5c542 !important;
+}
+/* SEASON DATE AND TIME INPUT ICONS */
+
+.auction-season-form .season-input-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.auction-season-form .season-input-wrapper input {
+  width: 100%;
+  padding-right: 45px !important;
+}
+
+.auction-season-form .season-input-icon {
+  position: absolute;
+  right: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #f5c542;
+  font-size: 17px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.auction-season-form .season-input-wrapper input::-webkit-calendar-picker-indicator {
+  opacity: 0;
+  cursor: pointer;
+}
+/* ========================================
+   IPLX11 ADMIN SIDEBAR BRAND LOGO
+======================================== */
+
+.sidebar-logo {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.sidebar-brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 85px;
+  object-fit: contain;
+  object-position: center;
+  transform: translateY(-8px);
+}
+
+/* MOBILE RESPONSIVE LOGO */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    height: 85px;
+    padding: 8px 15px;
+  }
+
+  .sidebar-brand-logo {
+    width: 100%;
+    max-width: 190px;
+    height: 72px;
+    object-fit: contain;
+    transform: translateY(-6px);
+  }
+}
+/* ========================================
+   MOBILE SIDEBAR LOGO FIX
+======================================== */
+
+@media (max-width: 768px) {
+
+  .sidebar-logo {
+    width: 100%;
+    height: 100px !important;
+    min-height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    overflow: visible;
+    position: relative;
+  }
+
+  .sidebar-brand-logo {
+    width: 100%;
+    max-width: 190px;
+    height: 80px;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+    display: block;
+    position: relative;
+  }
+
+}
+/* MOBILE LOGO POSITION FIX */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    padding-top: 25px !important;
+    align-items: center !important;
+  }
+
+  .sidebar-brand-logo {
+    transform: translateY(15px) !important;
+  }
+}
+/* MOBILE SIDEBAR LOGO - MOVE DOWN */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    transform: translateY(35px) !important;
+    position: relative !important;
+    z-index: 5;
+  }
+
+  .sidebar-brand-logo {
+    transform: none !important;
+  }
+}

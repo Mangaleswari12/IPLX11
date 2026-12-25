@@ -1,5 +1,11 @@
 import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faEye,
+  faEyeSlash
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 const ADMIN_URL = import.meta.env.VITE_ADMIN_URL || 'http://localhost:5174'
@@ -139,7 +145,7 @@ function Login() {
         <div className="auth-heading">
 
           <div className="auth-icon">
-            🏏
+            <FontAwesomeIcon icon={faBaseballBatBall} />
           </div>
 
           <h2>Welcome Back!</h2>
@@ -194,8 +200,11 @@ function Login() {
                 type="button"
                 className="auth-password-toggle"
                 onClick={() => setShowPassword(!showPassword)}
+                aria-label={showPassword ? 'Hide password' : 'Show password'}
               >
-                {showPassword ? '🙈' : '👁️'}
+                <FontAwesomeIcon
+                  icon={showPassword ? faEyeSlash : faEye}
+                />
               </button>
 
             </div>

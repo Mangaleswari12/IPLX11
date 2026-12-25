@@ -1,4 +1,19 @@
 import { useState, useEffect, useCallback } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faRotate,
+  faGavel,
+  faWallet,
+  faTrophy,
+  faUpload,
+  faPen,
+  faTrash,
+  faCalendarDays,
+  faClock,
+  faFloppyDisk,
+  faRightLeft
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/ipl-2027`
 
@@ -697,12 +712,12 @@ function IPL2027() {
   // =========================
 
   const tabs = [
-    { id: 'retained', label: 'Retained Players', icon: '🏏' },
-    { id: 'trades', label: 'Player Trades', icon: '🔄' },
-    { id: 'released', label: 'Released Players', icon: '📤' },
-    { id: 'auction', label: 'Auction Management', icon: '🔨' },
-    { id: 'purse', label: 'Team Purse', icon: '💰' },
-    { id: 'squad', label: 'Squad Tracker', icon: '🏆' }
+    { id: 'retained', label: 'Retained Players', icon: faBaseballBatBall },
+    { id: 'trades', label: 'Player Trades', icon: faRightLeft },
+    { id: 'released', label: 'Released Players', icon: faUpload },
+    { id: 'auction', label: 'Auction Management', icon: faGavel },
+    { id: 'purse', label: 'Team Purse', icon: faWallet },
+    { id: 'squad', label: 'Squad Tracker', icon: faTrophy }
   ]
 
   // =========================
@@ -744,7 +759,9 @@ function IPL2027() {
           <p>Manage IPL 2027 auction, players, teams and budgets.</p>
         </div>
 
-        <div className="auction-header-icon">🔨</div>
+        <div className="auction-header-icon">
+          <FontAwesomeIcon icon={faGavel} />
+        </div>
       </div>
 
       {/* STATISTICS */}
@@ -752,7 +769,7 @@ function IPL2027() {
       <div className="auction-stats">
 
         <div className="auction-stat-card">
-          <span>🏏</span>
+          <span><FontAwesomeIcon icon={faBaseballBatBall} /></span>
           <h2>
             {retained.reduce(
               (total, item) => total + item.players.length, 0
@@ -762,7 +779,7 @@ function IPL2027() {
         </div>
 
         <div className="auction-stat-card">
-          <span>📤</span>
+          <span><FontAwesomeIcon icon={faUpload} /></span>
           <h2>
             {released.reduce(
               (total, item) => total + item.players.length, 0
@@ -772,13 +789,13 @@ function IPL2027() {
         </div>
 
         <div className="auction-stat-card">
-          <span>🔄</span>
+          <span><FontAwesomeIcon icon={faRightLeft} /></span>
           <h2>{trades.length}</h2>
           <p>Player Trades</p>
         </div>
 
         <div className="auction-stat-card">
-          <span>🏆</span>
+          <span><FontAwesomeIcon icon={faTrophy} /></span>
           <h2>{teams.length}</h2>
           <p>IPL Teams</p>
         </div>
@@ -800,7 +817,7 @@ function IPL2027() {
             }}
             type="button"
           >
-            <span>{tab.icon}</span>
+            <span><FontAwesomeIcon icon={tab.icon} /></span>
             {tab.label}
           </button>
         ))}
@@ -814,9 +831,11 @@ function IPL2027() {
           <div className="auction-section-heading">
             <div>
               <h2>
-                {activeTab === 'retained'
-                  ? '🏏 Retained Players'
-                  : '📤 Released Players'}
+                {activeTab === 'retained' ? (
+                  <><FontAwesomeIcon icon={faBaseballBatBall} /> Retained Players</>
+                ) : (
+                  <><FontAwesomeIcon icon={faUpload} /> Released Players</>
+                )}
               </h2>
               <p>Manage team-wise player records.</p>
             </div>
@@ -912,7 +931,7 @@ function IPL2027() {
                       title="Edit"
                       type="button"
                     >
-                      ✏️
+                      <FontAwesomeIcon icon={faPen} />
                     </button>
 
                     <button
@@ -920,7 +939,7 @@ function IPL2027() {
                       title="Delete"
                       type="button"
                     >
-                      🗑️
+                      <FontAwesomeIcon icon={faTrash} />
                     </button>
 
                   </div>
@@ -941,7 +960,7 @@ function IPL2027() {
 
           <div className="auction-section-heading">
             <div>
-              <h2>🔄 Player Trades</h2>
+              <h2><FontAwesomeIcon icon={faRightLeft} /> Player Trades</h2>
               <p>Add and manage player transfers between teams.</p>
             </div>
           </div>
@@ -1006,15 +1025,17 @@ function IPL2027() {
                     <button
                       onClick={() => editTrade(trade)}
                       type="button"
+                      title="Edit trade"
                     >
-                      ✏️
+                      <FontAwesomeIcon icon={faPen} />
                     </button>
 
                     <button
                       onClick={() => deleteTrade(trade.id)}
                       type="button"
+                      title="Delete trade"
                     >
-                      🗑️
+                      <FontAwesomeIcon icon={faTrash} />
                     </button>
 
                   </div>
@@ -1027,6 +1048,7 @@ function IPL2027() {
 
         </section>
       )}
+
       {/* TEAM PURSE */}
 
       {activeTab === 'purse' && (
@@ -1034,7 +1056,7 @@ function IPL2027() {
 
           <div className="auction-section-heading">
             <div>
-              <h2>💰 Team Purse Management</h2>
+              <h2><FontAwesomeIcon icon={faWallet} /> Team Purse Management</h2>
               <p>Manage each team's auction budget and squad slots.</p>
             </div>
           </div>
@@ -1138,7 +1160,7 @@ function IPL2027() {
 
                     <div className="auction-row-actions">
                       <button onClick={savePurse} type="button">
-                        Save
+                        <FontAwesomeIcon icon={faFloppyDisk} /> Save
                       </button>
 
                       <button
@@ -1191,7 +1213,7 @@ function IPL2027() {
                       onClick={() => openPurseEdit(item)}
                       type="button"
                     >
-                      ✏️ Edit Purse
+                      <FontAwesomeIcon icon={faPen} /> Edit Purse
                     </button>
                   </>
                 )}
@@ -1211,7 +1233,7 @@ function IPL2027() {
 
           <div className="auction-section-heading">
             <div>
-              <h2>🔨 Auction Results Management</h2>
+              <h2><FontAwesomeIcon icon={faGavel} /> Auction Results Management</h2>
               <p>Add, update and delete auction results.</p>
             </div>
           </div>
@@ -1344,7 +1366,7 @@ function IPL2027() {
                     <h4>{item.player_name}</h4>
 
                     <p>
-                      {item.team || 'No Team'} 
+                      {item.team || 'No Team'}
                       {' • '}
                       ₹{Number(item.price).toFixed(2)} Cr
                     </p>
@@ -1361,7 +1383,7 @@ function IPL2027() {
                       title="Edit result"
                       type="button"
                     >
-                      ✏️
+                      <FontAwesomeIcon icon={faPen} />
                     </button>
 
                     <button
@@ -1369,7 +1391,7 @@ function IPL2027() {
                       title="Delete result"
                       type="button"
                     >
-                      🗑️
+                      <FontAwesomeIcon icon={faTrash} />
                     </button>
 
                   </div>
@@ -1390,7 +1412,7 @@ function IPL2027() {
 
           <div className="auction-section-heading">
             <div>
-              <h2>🏆 IPL 2027 Squad Tracker</h2>
+              <h2><FontAwesomeIcon icon={faTrophy} /> IPL 2027 Squad Tracker</h2>
               <p>View retained, released and traded players team-wise.</p>
             </div>
           </div>
@@ -1409,7 +1431,7 @@ function IPL2027() {
           <div className="auction-squad-grid">
 
             <div className="auction-squad-card">
-              <h3>🏏 Retained Players</h3>
+              <h3><FontAwesomeIcon icon={faBaseballBatBall} /> Retained Players</h3>
 
               {(
                 retained.find(item => item.team === team)?.players || []
@@ -1426,7 +1448,7 @@ function IPL2027() {
             </div>
 
             <div className="auction-squad-card">
-              <h3>📤 Released Players</h3>
+              <h3><FontAwesomeIcon icon={faUpload} /> Released Players</h3>
 
               {(
                 released.find(item => item.team === team)?.players || []
@@ -1443,7 +1465,7 @@ function IPL2027() {
             </div>
 
             <div className="auction-squad-card">
-              <h3>🔄 Trades</h3>
+              <h3><FontAwesomeIcon icon={faRightLeft} /> Trades</h3>
 
               {trades.filter(
                 item => item.from === team || item.to === team
@@ -1472,7 +1494,10 @@ function IPL2027() {
 
         <div className="auction-section-heading">
           <div>
-            <h2>📅 IPL 2027 Season Settings</h2>
+            <h2>
+              <FontAwesomeIcon icon={faCalendarDays} />
+              {' '}IPL 2027 Season Settings
+            </h2>
             <p>Update the season start date, time and venue.</p>
           </div>
         </div>
@@ -1481,34 +1506,51 @@ function IPL2027() {
 
           <label>
             Season Start Date
-            <input
-              type="date"
-              value={season.date}
-              onChange={e =>
-                setSeason({
-                  ...season,
-                  date: e.target.value
-                })
-              }
-            />
+
+            <div className="season-input-wrapper">
+              <input
+                type="date"
+                value={season.date}
+                onChange={e =>
+                  setSeason({
+                    ...season,
+                    date: e.target.value
+                  })
+                }
+              />
+
+              <FontAwesomeIcon
+                icon={faCalendarDays}
+                className="season-input-icon"
+              />
+            </div>
           </label>
 
           <label>
             Season Start Time
-            <input
-              type="time"
-              value={season.time}
-              onChange={e =>
-                setSeason({
-                  ...season,
-                  time: e.target.value
-                })
-              }
-            />
+
+            <div className="season-input-wrapper">
+              <input
+                type="time"
+                value={season.time}
+                onChange={e =>
+                  setSeason({
+                    ...season,
+                    time: e.target.value
+                  })
+                }
+              />
+
+              <FontAwesomeIcon
+                icon={faClock}
+                className="season-input-icon"
+              />
+            </div>
           </label>
 
           <label>
             Venue
+
             <input
               type="text"
               value={season.venue}
@@ -1523,7 +1565,8 @@ function IPL2027() {
           </label>
 
           <button onClick={saveSeasonSettings} type="button">
-            Save Season Settings
+            <FontAwesomeIcon icon={faFloppyDisk} />
+            {' '}Save Season Settings
           </button>
 
         </div>
@@ -1534,7 +1577,7 @@ function IPL2027() {
 
       <div className="auction-refresh">
         <button onClick={loadTrackerData} type="button">
-          ↻ Refresh IPL 2027 Data
+          <FontAwesomeIcon icon={faRotate} /> Refresh IPL 2027 Data
         </button>
       </div>
 

@@ -1,7 +1,30 @@
+
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faLocationDot,
+  faLandmark,
+  faTrophy,
+  faArrowRight,
+  faRotate,
+  faMagnifyingGlass,
+} from '@fortawesome/free-solid-svg-icons'
 
 export let teams = []
+
+const TEAM_LOGOS = {
+  CSK: 'https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png',
+  MI: 'https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png',
+  RCB: 'https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png',
+  KKR: 'https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png',
+  SRH: 'https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png',
+  RR: 'https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png',
+  DC: 'https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png',
+  PBKS: 'https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png',
+  GT: 'https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png',
+  LSG: 'https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png',
+}
 
 function Teams() {
   const [teams, setTeams] = useState([])
@@ -15,7 +38,6 @@ function Teams() {
 
   const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
-  // FETCH TEAMS FROM BACKEND
   useEffect(() => {
     const fetchTeams = async () => {
       try {
@@ -34,7 +56,7 @@ function Teams() {
           (data.teams || []).map(team => ({
             ...team,
             short: team.short_name,
-            emoji: getTeamEmoji(team.short_name),
+            logo: TEAM_LOGOS[team.short_name],
           }))
         )
       } catch (err) {
@@ -48,28 +70,8 @@ function Teams() {
     fetchTeams()
   }, [API_URL])
 
-  // TEAM EMOJIS
-  const getTeamEmoji = short => {
-    const emojis = {
-      CSK: '🦁',
-      MI: '🔵',
-      RCB: '👑',
-      KKR: '🏇',
-      SRH: '🦅',
-      RR: '👑',
-      DC: '🏏',
-      PBKS: '🐯',
-      GT: '🛡️',
-      LSG: '🦅',
-    }
-
-    return emojis[short] || '🏏'
-  }
-
-  // CITY FILTER OPTIONS
   const cities = [...new Set(teams.map(team => team.city))].sort()
 
-  // FILTER TEAMS
   const filteredTeams = teams.filter(team => {
     const searchText = search.toLowerCase()
 
@@ -89,7 +91,6 @@ function Teams() {
     return matchesSearch && matchesCity && matchesTitles
   })
 
-  // SORT TEAMS
   const sortedTeams = [...filteredTeams].sort((a, b) => {
     switch (sortBy) {
       case 'name-asc':
@@ -109,7 +110,6 @@ function Teams() {
     }
   })
 
-  // TEAM STATISTICS
   const totalTitles = teams.reduce(
     (total, team) => total + team.titles,
     0
@@ -137,7 +137,6 @@ function Teams() {
         <span>Explore the franchises of IPL cricket.</span>
       </div>
 
-      {/* LOADING */}
       {loading && (
         <div className="teams-empty">
           <h2>Loading Teams...</h2>
@@ -145,7 +144,6 @@ function Teams() {
         </div>
       )}
 
-      {/* ERROR */}
       {!loading && error && (
         <div className="teams-empty">
           <h2>Unable to Load Teams!</h2>
@@ -156,15 +154,13 @@ function Teams() {
             className="teams-reset-btn"
             onClick={() => window.location.reload()}
           >
-            Retry
+            <FontAwesomeIcon icon={faRotate} /> Retry
           </button>
         </div>
       )}
 
-      {/* TEAM CONTENT */}
       {!loading && !error && (
         <>
-
           <div className="teams-stats">
 
             <div className="teams-stat-card">
@@ -188,12 +184,16 @@ function Teams() {
 
           <div className="teams-controls">
 
-            <input
-              type="text"
-              placeholder="Search team name, city or short name..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-            />
+            <div className="teams-search">
+              <FontAwesomeIcon icon={faMagnifyingGlass} />
+
+              <input
+                type="text"
+                placeholder="Search team name, city or short name..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+            </div>
 
             <select
               value={cityFilter}
@@ -234,7 +234,7 @@ function Teams() {
                 className="teams-reset-btn"
                 onClick={resetFilters}
               >
-                Reset Filters
+                <FontAwesomeIcon icon={faRotate} /> Reset Filters
               </button>
             )}
 
@@ -247,9 +247,7 @@ function Teams() {
           <div className="teams-grid">
 
             {sortedTeams.length > 0 ? (
-
               sortedTeams.map(team => (
-
                 <Link
                   to={`/teams/${team.id}`}
                   className="team-card"
@@ -257,7 +255,17 @@ function Teams() {
                 >
 
                   <div className="team-logo">
-                    {team.emoji}
+                    {team.logo ? (
+                      <img
+                        src={team.logo}
+                        alt={`${team.name} logo`}
+                        onError={e => {
+                          e.currentTarget.style.display = 'none'
+                        }}
+                      />
+                    ) : (
+                      <FontAwesomeIcon icon={faTrophy} />
+                    )}
                   </div>
 
                   <div className="team-info">
@@ -268,30 +276,29 @@ function Teams() {
 
                     <h2>{team.name}</h2>
 
-                    <p>📍 {team.city}</p>
+                    <p>
+                      <FontAwesomeIcon icon={faLocationDot} /> {team.city}
+                    </p>
 
-                    <p>🏟️ {team.ground}</p>
+                    <p>
+                      <FontAwesomeIcon icon={faLandmark} /> {team.ground}
+                    </p>
 
                     <div className="team-titles">
-                      🏆 IPL Titles: {team.titles}
+                      <FontAwesomeIcon icon={faTrophy} /> IPL Titles: {team.titles}
                     </div>
 
                     <div className="team-view-btn">
-                      VIEW TEAM →
+                      VIEW TEAM <FontAwesomeIcon icon={faArrowRight} />
                     </div>
 
                   </div>
 
                 </Link>
-
               ))
-
             ) : (
-
               <div className="teams-empty">
-
                 <h2>No Teams Found!</h2>
-
                 <p>Try another team name or filter.</p>
 
                 <button
@@ -301,13 +308,10 @@ function Teams() {
                 >
                   Clear All Filters
                 </button>
-
               </div>
-
             )}
 
           </div>
-
         </>
       )}
 

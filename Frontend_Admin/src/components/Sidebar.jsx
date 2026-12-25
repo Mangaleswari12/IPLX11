@@ -1,21 +1,31 @@
 import { useState } from 'react'
 import { NavLink } from 'react-router-dom'
-import { useNavigate } from 'react-router-dom'
 import { logoutAdmin } from '../data/auth'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faGaugeHigh,
+  faUserPen,
+  faUsers,
+  faTrophy,
+  faCalendarDays,
+  faScaleBalanced,
+  faGavel,
+  faGear,
+  faRightFromBracket
+} from '@fortawesome/free-solid-svg-icons'
 
 function Sidebar({ sidebarOpen, closeSidebar }) {
-  const navigate = useNavigate()
   const [showLogout, setShowLogout] = useState(false)
 
   const adminMenu = [
-    { name: 'Dashboard', path: '/admin', icon: '📊' },
-    { name: 'Manage Players', path: '/manage-players', icon: '🏏' },
-    { name: 'Manage Teams', path: '/teams', icon: '🏆' },
-    { name: 'Match Center', path: '/matches', icon: '📅' },
-    { name: 'Player Comparison', path: '/compare', icon: '⚔️' },
-    { name: 'Auction Management', path: '/auction', icon: '🔨' },
-    { name: 'Manage Users', path: '/admin#admin-users', icon: '👥' },
-    { name: 'Settings', path: '/settings', icon: '⚙️' },
+    { name: 'Dashboard', path: '/admin', icon: faGaugeHigh },
+    { name: 'Manage Players', path: '/manage-players', icon: faUserPen },
+    { name: 'Manage Teams', path: '/teams', icon: faTrophy },
+    { name: 'Match Center', path: '/matches', icon: faCalendarDays },
+    { name: 'Player Comparison', path: '/compare', icon: faScaleBalanced },
+    { name: 'Auction Management', path: '/auction', icon: faGavel },
+    { name: 'Manage Users', path: '/admin#admin-users', icon: faUsers },
+    { name: 'Settings', path: '/settings', icon: faGear },
   ]
 
   const handleLogout = () => {
@@ -26,12 +36,12 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
     setShowLogout(false)
   }
 
- const confirmLogout = () => {
-  setShowLogout(false)
-  closeSidebar()
- logoutAdmin()
-window.location.href = 'http://localhost:5173/login'
-}
+  const confirmLogout = () => {
+    setShowLogout(false)
+    closeSidebar()
+    logoutAdmin()
+    window.location.href = 'http://localhost:5173/login'
+  }
 
   return (
     <>
@@ -44,8 +54,13 @@ window.location.href = 'http://localhost:5173/login'
 
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
 
+        {/* IPLX11 BRAND LOGO */}
         <div className="sidebar-logo">
-          IPLX<span>11</span>
+          <img
+            src="/images/iplx11-logo.png"
+            alt="IPLX11 - IPL Cricket Platform"
+            className="sidebar-brand-logo"
+          />
         </div>
 
         <p className="menu-title">ADMIN MENU</p>
@@ -58,7 +73,10 @@ window.location.href = 'http://localhost:5173/login'
               onClick={closeSidebar}
               className="sidebar-link"
             >
-              <span>{item.icon}</span>
+              <span>
+                <FontAwesomeIcon icon={item.icon} />
+              </span>
+
               {item.name}
             </NavLink>
           ))}
@@ -70,7 +88,10 @@ window.location.href = 'http://localhost:5173/login'
             className="sidebar-link"
             type="button"
           >
-            <span>🚪</span>
+            <span>
+              <FontAwesomeIcon icon={faRightFromBracket} />
+            </span>
+
             Logout
           </button>
         </div>
@@ -86,7 +107,9 @@ window.location.href = 'http://localhost:5173/login'
             className="logout-modal"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="logout-icon">🚪</div>
+            <div className="logout-icon">
+              <FontAwesomeIcon icon={faRightFromBracket} />
+            </div>
 
             <h2>Logout Confirmation</h2>
 

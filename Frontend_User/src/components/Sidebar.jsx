@@ -1,6 +1,20 @@
 import { useState } from 'react'
 import { NavLink, useNavigate } from 'react-router-dom'
-import { Calendar, CircleUser, Flame, House, LayoutDashboard, RefreshCw, Swords, Trophy, User, UserPen, Users } from 'lucide-react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faHouse,
+  faUser,
+  faTrophy,
+  faCalendarDays,
+  faScaleBalanced,
+  faFire,
+  faRotate,
+  faCircleUser,
+  faGauge,
+  faUserPen,
+  faUsers,
+  faRightFromBracket
+} from '@fortawesome/free-solid-svg-icons'
 
 function Sidebar({ sidebarOpen, closeSidebar }) {
   const navigate = useNavigate()
@@ -52,28 +66,29 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
 
   const isAdmin = role === 'admin'
 
-    // USER MENU
+  // USER MENU
   const userMenu = [
-    { name: 'Home', path: '/', icon: House },
-    { name: 'Players', path: '/players', icon: User },
-    { name: 'Teams', path: '/teams', icon: Trophy },
-    { name: 'Matches', path: '/matches', icon: Calendar },
-    { name: 'Compare', path: '/compare', icon: Swords },
-    { name: 'Fan Zone', path: '/fan-zone', icon: Flame },
-    { name: 'IPL 2027 Tracker', path: '/ipl-2027', icon: RefreshCw },
-    { name: 'My Profile', path: '/profile', icon: CircleUser },
+    { name: 'Home', path: '/', icon: faHouse },
+    { name: 'Players', path: '/players', icon: faUser },
+    { name: 'Teams', path: '/teams', icon: faTrophy },
+    { name: 'Matches', path: '/matches', icon: faCalendarDays },
+    { name: 'Compare', path: '/compare', icon: faScaleBalanced },
+    { name: 'Fan Zone', path: '/fan-zone', icon: faFire },
+    { name: 'IPL 2027 Tracker', path: '/ipl-2027', icon: faRotate },
+    { name: 'My Profile', path: '/profile', icon: faCircleUser },
   ]
 
   // ADMIN MENU
   const adminMenu = [
-    { name: 'Admin Dashboard', path: '/admin', icon: LayoutDashboard },
-    { name: 'Manage Players', path: '/manage-players', icon: UserPen },
-    { name: 'Manage Users', path: '/admin#admin-users', icon: Users },
-    { name: 'Players', path: '/players', icon: User },
-    { name: 'Teams', path: '/teams', icon: Trophy },
-    { name: 'Matches', path: '/matches', icon: Calendar },
-    { name: 'IPL 2027 Tracker', path: '/ipl-2027', icon: RefreshCw },
+    { name: 'Admin Dashboard', path: '/admin', icon: faGauge },
+    { name: 'Manage Players', path: '/manage-players', icon: faUserPen },
+    { name: 'Manage Users', path: '/admin#admin-users', icon: faUsers },
+    { name: 'Players', path: '/players', icon: faUser },
+    { name: 'Teams', path: '/teams', icon: faTrophy },
+    { name: 'Matches', path: '/matches', icon: faCalendarDays },
+    { name: 'IPL 2027 Tracker', path: '/ipl-2027', icon: faRotate },
   ]
+
   const menuItems = isAdmin ? adminMenu : userMenu
 
   // OPEN LOGOUT POPUP
@@ -109,8 +124,13 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
       {/* SIDEBAR */}
       <aside className={`sidebar ${sidebarOpen ? 'open' : ''}`}>
 
+        {/* IPLX11 LOGO */}
         <div className="sidebar-logo">
-          IPLX<span>11</span>
+          <img
+            src="/images/iplx11-logo.png"
+            alt="IPLX11 - IPL Cricket Platform"
+            className="sidebar-brand-logo"
+          />
         </div>
 
         <p className="menu-title">
@@ -125,7 +145,10 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
               onClick={closeSidebar}
               className="sidebar-link"
             >
-             <span><item.icon size={18} /></span>
+              <span>
+                <FontAwesomeIcon icon={item.icon} />
+              </span>
+
               {item.name}
             </NavLink>
           ))}
@@ -138,7 +161,10 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
             className="sidebar-link"
             type="button"
           >
-            <span>🚪</span>
+            <span>
+              <FontAwesomeIcon icon={faRightFromBracket} />
+            </span>
+
             Logout
           </button>
         </div>
@@ -156,7 +182,7 @@ function Sidebar({ sidebarOpen, closeSidebar }) {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="logout-icon">
-              🚪
+              <FontAwesomeIcon icon={faRightFromBracket} />
             </div>
 
             <h2>Logout Confirmation</h2>

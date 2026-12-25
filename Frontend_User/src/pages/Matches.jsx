@@ -1,4 +1,16 @@
 import { useEffect, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faCalendarDays,
+   faLandmark,
+  faMagnifyingGlass,
+  faXmark,
+  faBaseballBatBall,
+  faCircleDot,
+  faClock,
+  faCheckCircle,
+  faTrophy
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/matches/`
 
@@ -61,7 +73,10 @@ function Matches() {
   if (loading) {
     return (
       <div className="matches-page">
-        <h2>Loading Matches...</h2>
+        <h2>
+          <FontAwesomeIcon icon={faBaseballBatBall} spin />
+          {' '}Loading Matches...
+        </h2>
       </div>
     )
   }
@@ -76,46 +91,78 @@ function Matches() {
 
   return (
     <div className="matches-page">
+
+      {/* PAGE HEADER */}
+
       <div className="matches-heading">
         <p>CRICKET ACTION</p>
         <h1>MATCH CENTER</h1>
         <span>Follow every moment of the game.</span>
       </div>
 
+      {/* MATCH STATISTICS */}
+
       <div className="match-stats">
+
         <div className="match-stat-card">
           <h2>{matches.length}</h2>
-          <p>Total Matches</p>
+          <p>
+            <FontAwesomeIcon icon={faBaseballBatBall} />
+            {' '}Total Matches
+          </p>
         </div>
 
         <div className="match-stat-card">
           <h2>{liveCount}</h2>
-          <p>Live Matches</p>
+          <p>
+            <FontAwesomeIcon icon={faCircleDot} />
+            {' '}Live Matches
+          </p>
         </div>
 
         <div className="match-stat-card">
           <h2>{upcomingCount}</h2>
-          <p>Upcoming Matches</p>
+          <p>
+            <FontAwesomeIcon icon={faClock} />
+            {' '}Upcoming Matches
+          </p>
         </div>
 
         <div className="match-stat-card">
           <h2>{completedCount}</h2>
-          <p>Completed Matches</p>
+          <p>
+            <FontAwesomeIcon icon={faCheckCircle} />
+            {' '}Completed Matches
+          </p>
         </div>
+
       </div>
+
+      {/* SEARCH */}
 
       <div className="matches-controls">
-        <input
-          type="text"
-          placeholder="Search team or tournament..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+
+        <div className="matches-search">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
+
+          <input
+            type="text"
+            placeholder="Search team or tournament..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
 
         {search && (
-          <button onClick={() => setSearch('')}>Clear</button>
+          <button onClick={() => setSearch('')}>
+            <FontAwesomeIcon icon={faXmark} />
+            {' '}Clear
+          </button>
         )}
+
       </div>
+
+      {/* MATCH FILTERS */}
 
       <div className="match-filters">
         {['ALL', 'LIVE', 'UPCOMING', 'COMPLETED'].map((filter) => (
@@ -129,6 +176,8 @@ function Matches() {
         ))}
       </div>
 
+      {/* RESULTS HEADING */}
+
       <div className="match-results-heading">
         <h2>
           {activeFilter === 'ALL'
@@ -139,22 +188,49 @@ function Matches() {
         <span>{filteredMatches.length} Matches Found</span>
       </div>
 
+      {/* MATCH CARDS */}
+
       <div className="matches-grid">
+
         {filteredMatches.length > 0 ? (
+
           filteredMatches.map((match) => (
+
             <div className="match-card" key={match.id}>
+
+              {/* MATCH HEADER */}
+
               <div className="match-top">
+
                 <span>{match.tournament}</span>
 
                 <span className={`match-status ${match.status.toLowerCase()}`}>
-                  {match.status}
+                  {match.status === 'LIVE' && (
+                    <FontAwesomeIcon icon={faCircleDot} />
+                  )}
+
+                  {match.status === 'UPCOMING' && (
+                    <FontAwesomeIcon icon={faClock} />
+                  )}
+
+                  {match.status === 'COMPLETED' && (
+                    <FontAwesomeIcon icon={faCheckCircle} />
+                  )}
+
+                  {' '}{match.status}
                 </span>
+
               </div>
 
+              {/* MATCH TEAMS */}
+
               <div className="match-teams">
+
                 <div className="match-team">
                   <h2>{match.team1}</h2>
+
                   {match.score1 && <p>{match.score1}</p>}
+
                   {match.overs1 && <small>{match.overs1}</small>}
                 </div>
 
@@ -162,29 +238,54 @@ function Matches() {
 
                 <div className="match-team">
                   <h2>{match.team2}</h2>
+
                   {match.score2 && <p>{match.score2}</p>}
+
                   {match.overs2 && <small>{match.overs2}</small>}
                 </div>
+
               </div>
+
+              {/* MATCH DETAILS */}
 
               <div className="match-bottom">
+
                 {match.date && (
-                  <p>📅 {match.date} · {match.time}</p>
+                  <p>
+                    <FontAwesomeIcon icon={faCalendarDays} />
+                    {' '}{match.date} · {match.time}
+                  </p>
                 )}
 
-                <p>🏟️ {match.venue}</p>
+                <p>
+                  <FontAwesomeIcon icon={faLandmark} />
+                  {' '}{match.venue}
+                </p>
 
-                {match.result && <strong>{match.result}</strong>}
+                {match.result && (
+                  <strong>
+                    <FontAwesomeIcon icon={faTrophy} />
+                    {' '}{match.result}
+                  </strong>
+                )}
+
               </div>
+
             </div>
+
           ))
+
         ) : (
+
           <div className="matches-empty">
             <h2>No Matches Found</h2>
             <p>Try another team name or filter.</p>
           </div>
+
         )}
+
       </div>
+
     </div>
   )
 }

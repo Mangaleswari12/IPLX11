@@ -1,5 +1,18 @@
+
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faLock,
+  faEnvelope,
+  faShieldHalved,
+  faEye,
+  faEyeSlash,
+  faPaperPlane,
+  faCheck,
+  faArrowLeft,
+  faKey
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
@@ -33,7 +46,7 @@ function ForgotPassword() {
     setLoading(true)
 
     try {
-      const response = await fetch(`${API}/forgot-password`, {
+     const response = await fetch(API + '/forgot-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -73,7 +86,7 @@ function ForgotPassword() {
     setLoading(true)
 
     try {
-      const response = await fetch(`${API}/verify-otp`, {
+      const response = await fetch(API + '/verify-otp', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -133,7 +146,7 @@ function ForgotPassword() {
     setLoading(true)
 
     try {
-      const response = await fetch(`${API}/reset-password`, {
+      const response = await fetch(API + '/reset-password', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json'
@@ -177,7 +190,9 @@ function ForgotPassword() {
     <div className="admin-page">
       <div className="admin-form-card">
 
-        <h2>🔐 FORGOT PASSWORD</h2>
+        <h2>
+          <FontAwesomeIcon icon={faLock} /> FORGOT PASSWORD
+        </h2>
 
         <p>Reset your IPLX11 account password.</p>
 
@@ -208,6 +223,8 @@ function ForgotPassword() {
               className="admin-submit-btn"
               disabled={loading}
             >
+              <FontAwesomeIcon icon={faPaperPlane} />
+              {' '}
               {loading ? 'SENDING OTP...' : 'SEND OTP'}
             </button>
 
@@ -219,6 +236,7 @@ function ForgotPassword() {
           <form onSubmit={handleVerifyOTP}>
 
             <p>
+              <FontAwesomeIcon icon={faShieldHalved} />{' '}
               Enter the 6-digit OTP sent to your registered email.
             </p>
 
@@ -249,6 +267,8 @@ function ForgotPassword() {
               className="admin-submit-btn"
               disabled={loading || otp.length !== 6}
             >
+              <FontAwesomeIcon icon={faCheck} />
+              {' '}
               {loading ? 'VERIFYING...' : 'VERIFY OTP'}
             </button>
 
@@ -263,6 +283,8 @@ function ForgotPassword() {
                 setMessage('')
               }}
             >
+              <FontAwesomeIcon icon={faArrowLeft} />
+              {' '}
               CHANGE EMAIL
             </button>
 
@@ -303,6 +325,8 @@ function ForgotPassword() {
                 onChange={() => setShowPassword(!showPassword)}
               />
 
+              <FontAwesomeIcon icon={showPassword ? faEyeSlash : faEye} />
+              {' '}
               Show Password
 
             </label>
@@ -318,6 +342,8 @@ function ForgotPassword() {
               className="admin-submit-btn"
               disabled={loading}
             >
+              <FontAwesomeIcon icon={faKey} />
+              {' '}
               {loading ? 'RESETTING...' : 'RESET PASSWORD'}
             </button>
 

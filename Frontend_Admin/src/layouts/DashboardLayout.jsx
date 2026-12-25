@@ -1,6 +1,12 @@
-
 import { useState, useEffect } from 'react'
 import { Outlet } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBars,
+  faSun,
+  faMoon
+} from '@fortawesome/free-solid-svg-icons'
+
 import Sidebar from '../components/Sidebar'
 
 function DashboardLayout() {
@@ -49,7 +55,7 @@ function DashboardLayout() {
             type="button"
             aria-label="Toggle sidebar"
           >
-            ☰
+            <FontAwesomeIcon icon={faBars} />
           </button>
 
           <h2>
@@ -63,7 +69,9 @@ function DashboardLayout() {
             type="button"
             aria-label="Change theme"
           >
-            {theme === 'dark' ? '☀️' : '🌙'}
+            <FontAwesomeIcon
+              icon={theme === 'dark' ? faSun : faMoon}
+            />
           </button>
 
         </header>

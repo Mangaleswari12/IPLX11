@@ -1,4 +1,15 @@
 import { useEffect, useState } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBrain,
+  faVoteYea,
+  faComments,
+  faTrophy,
+  faMedal,
+  faBaseballBatBall,
+  faCheckCircle,
+  faUserCircle
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/fan-zone`
 
@@ -337,6 +348,16 @@ function FanZone() {
     }))
     .sort((a, b) => b.votes - a.votes)
 
+  // RANK ICON
+
+  const getRankIcon = (index) => {
+    if (index === 0) return <FontAwesomeIcon icon={faMedal} />
+    if (index === 1) return <FontAwesomeIcon icon={faMedal} />
+    if (index === 2) return <FontAwesomeIcon icon={faMedal} />
+
+    return `#${index + 1}`
+  }
+
   return (
     <div className="fan-zone-page">
 
@@ -351,28 +372,36 @@ function FanZone() {
       <div className="fan-zone-grid">
 
         <div className="fan-feature-card">
-          <div className="fan-icon">🧠</div>
+          <div className="fan-icon">
+            <FontAwesomeIcon icon={faBrain} />
+          </div>
           <h2>CRICKET QUIZ</h2>
           <p>Test your cricket knowledge and prove you are a true cricket fan.</p>
           <span>PLAY QUIZ BELOW</span>
         </div>
 
         <div className="fan-feature-card">
-          <div className="fan-icon">🗳️</div>
+          <div className="fan-icon">
+            <FontAwesomeIcon icon={faVoteYea} />
+          </div>
           <h2>FAN POLL</h2>
           <p>Vote for your favourite cricket legend.</p>
           <span>VOTE BELOW</span>
         </div>
 
         <div className="fan-feature-card">
-          <div className="fan-icon">💬</div>
+          <div className="fan-icon">
+            <FontAwesomeIcon icon={faComments} />
+          </div>
           <h2>FAN WALL</h2>
           <p>Share your cricket opinions with other fans.</p>
           <span>SHARE BELOW</span>
         </div>
 
         <div className="fan-feature-card">
-          <div className="fan-icon">🏆</div>
+          <div className="fan-icon">
+            <FontAwesomeIcon icon={faTrophy} />
+          </div>
           <h2>LEADERBOARD</h2>
           <p>Discover the top cricket fans and quiz champions.</p>
           <span>VIEW BELOW</span>
@@ -425,13 +454,15 @@ function FanZone() {
 
           {voted && (
             <p className="fan-success">
-              Thank you! Your vote has been recorded.
+              <FontAwesomeIcon icon={faCheckCircle} /> Thank you! Your vote has been recorded.
             </p>
           )}
 
           {voted && (
             <div className="fan-results">
-              <h3>🏆 VOTING RESULTS</h3>
+              <h3>
+                <FontAwesomeIcon icon={faTrophy} /> VOTING RESULTS
+              </h3>
 
               {popularPlayers.map(item => {
                 const percentage = totalVotes
@@ -470,7 +501,9 @@ function FanZone() {
 
         <div className="fan-section-heading">
           <p>FAN FAVOURITES</p>
-          <h2>🏆 MOST POPULAR PLAYERS</h2>
+          <h2>
+            <FontAwesomeIcon icon={faTrophy} /> MOST POPULAR PLAYERS
+          </h2>
         </div>
 
         <div className="fan-popular-players">
@@ -478,9 +511,7 @@ function FanZone() {
           {popularPlayers.map((player, index) => (
             <div className="fan-popular-card" key={player.name}>
               <h2>
-                {index === 0 ? '🥇' :
-                 index === 1 ? '🥈' :
-                 index === 2 ? '🥉' : `#${index + 1}`}
+                {getRankIcon(index)}
               </h2>
 
               <h3>{player.name}</h3>
@@ -505,7 +536,9 @@ function FanZone() {
 
           {!quizStarted ? (
             <div className="quiz-start">
-              <h3>🏏 Are You a True Cricket Fan?</h3>
+              <h3>
+                <FontAwesomeIcon icon={faBaseballBatBall} /> Are You a True Cricket Fan?
+              </h3>
               <p>Answer 5 cricket questions and earn your score.</p>
 
               <button
@@ -566,7 +599,9 @@ function FanZone() {
           ) : (
             <div className="quiz-result">
 
-              <h2>🎉 QUIZ COMPLETED!</h2>
+              <h2>
+                <FontAwesomeIcon icon={faCheckCircle} /> QUIZ COMPLETED!
+              </h2>
               <h1>{score} / {questions.length}</h1>
 
               <p>
@@ -596,7 +631,9 @@ function FanZone() {
 
         <div className="fan-section-heading">
           <p>TOP CRICKET FANS</p>
-          <h2>🏆 IPLX11 LEADERBOARD</h2>
+          <h2>
+            <FontAwesomeIcon icon={faTrophy} /> IPLX11 LEADERBOARD
+          </h2>
         </div>
 
         <div className="fan-leaderboard">
@@ -616,9 +653,7 @@ function FanZone() {
                 {leaderboard.map((user, index) => (
                   <tr key={user.id}>
                     <td>
-                      {index === 0 ? '🥇' :
-                       index === 1 ? '🥈' :
-                       index === 2 ? '🥉' : index + 1}
+                      {getRankIcon(index)}
                     </td>
 
                     <td>{user.name}</td>
@@ -645,7 +680,9 @@ function FanZone() {
 
         <div className="fan-section-heading">
           <p>CONNECT WITH CRICKET FANS</p>
-          <h2>💬 FAN WALL</h2>
+          <h2>
+            <FontAwesomeIcon icon={faComments} /> FAN WALL
+          </h2>
         </div>
 
         <div className="fan-wall">
@@ -677,7 +714,9 @@ function FanZone() {
               fanMessages.map(item => (
                 <div className="fan-wall-card" key={item.id}>
                   <div className="fan-wall-user">
-                    <h3>👤 {item.name}</h3>
+                    <h3>
+                      <FontAwesomeIcon icon={faUserCircle} /> {item.name}
+                    </h3>
                     <span>{item.date}</span>
                   </div>
 

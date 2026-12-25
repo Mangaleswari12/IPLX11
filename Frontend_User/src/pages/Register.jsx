@@ -1,5 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faEye,
+  faEyeSlash
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
@@ -158,8 +164,12 @@ function Register() {
         </Link>
 
         <div className="auth-heading">
-          <div className="auth-icon">🏏</div>
+          <div className="auth-icon">
+            <FontAwesomeIcon icon={faBaseballBatBall} />
+          </div>
+
           <h2>{otpSent ? 'Verify Email' : 'Create Account'}</h2>
+
           <p>
             {otpSent
               ? 'Enter the OTP sent to your email address'
@@ -224,8 +234,11 @@ function Register() {
                   type="button"
                   className="auth-password-toggle"
                   onClick={() => setShowPassword(!showPassword)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showPassword ? '🙈' : '👁️'}
+                  <FontAwesomeIcon
+                    icon={showPassword ? faEyeSlash : faEye}
+                  />
                 </button>
               </div>
             </div>
@@ -248,8 +261,11 @@ function Register() {
                   type="button"
                   className="auth-password-toggle"
                   onClick={() => setShowConfirmPassword(!showConfirmPassword)}
+                  aria-label={showConfirmPassword ? 'Hide password' : 'Show password'}
                 >
-                  {showConfirmPassword ? '🙈' : '👁️'}
+                  <FontAwesomeIcon
+                    icon={showConfirmPassword ? faEyeSlash : faEye}
+                  />
                 </button>
               </div>
             </div>

@@ -1,5 +1,12 @@
 import { useState } from 'react'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faPlus,
+  faMagnifyingGlass,
+  faPen,
+  faTrash
+} from '@fortawesome/free-solid-svg-icons'
 
 function ManagePlayers() {
   const {
@@ -149,9 +156,10 @@ function ManagePlayers() {
         <button
           className="admin-submit-btn"
           onClick={handleAdd}
+          type="button"
         >
-          <span>＋</span>
-           ADD NEW PLAYER
+          <FontAwesomeIcon icon={faPlus} />
+          {' '}ADD NEW PLAYER
         </button>
       </div>
 
@@ -277,12 +285,15 @@ function ManagePlayers() {
       )}
 
       <div className="player-filters">
-        <input
-          type="text"
-          placeholder="🔍 Search player name..."
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-        />
+        <div className="admin-player-search">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
+          <input
+            type="text"
+            placeholder="Search player name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
 
       {loading ? (
@@ -317,15 +328,17 @@ function ManagePlayers() {
                   <button
                     className="admin-edit-btn"
                     onClick={() => handleEdit(player)}
+                    type="button"
                   >
-                    ✏️ EDIT
+                    <FontAwesomeIcon icon={faPen} /> EDIT
                   </button>
 
                   <button
                     className="admin-delete-btn"
                     onClick={() => handleDelete(player)}
+                    type="button"
                   >
-                    🗑️ DELETE
+                    <FontAwesomeIcon icon={faTrash} /> DELETE
                   </button>
                 </div>
 

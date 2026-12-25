@@ -1,4 +1,21 @@
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faLock,
+  faRightLeft,
+  faBan,
+  faGavel,
+  faCoins,
+  faUsers,
+  faInfoCircle,
+  faGlobe,
+  faFlag,
+  faTrophy,
+  faCalendarDays,
+  faBaseballBatBall,
+  faCheckCircle,
+  faXmark
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
@@ -290,42 +307,42 @@ function IPL2027() {
       id: 1,
       title: 'Player Retentions',
       description: 'Players retained by each IPL franchise for the 2027 season.',
-      icon: '🔒',
+      icon: faLock,
       category: 'Retentions'
     },
     {
       id: 2,
       title: 'Player Trades',
       description: 'Confirmed player transfers between IPL franchises.',
-      icon: '🔄',
+      icon: faRightLeft,
       category: 'Trades'
     },
     {
       id: 3,
       title: 'Released Players',
       description: 'Players officially released by their respective teams.',
-      icon: '❌',
+      icon: faBan,
       category: 'Released'
     },
     {
       id: 4,
       title: 'Auction Tracker',
       description: 'Auction schedule, player list and confirmed signings.',
-      icon: '🔨',
+      icon: faGavel,
       category: 'Auction'
     },
     {
       id: 5,
       title: 'Team Purse',
       description: 'Available budget and remaining purse of each franchise.',
-      icon: '💰',
+      icon: faCoins,
       category: 'Team Purse'
     },
     {
       id: 6,
       title: 'Squad Tracker',
       description: 'Track the updated squad of all 10 IPL franchises.',
-      icon: '👥',
+      icon: faUsers,
       category: 'All'
     }
   ]
@@ -553,7 +570,9 @@ function IPL2027() {
 
       {/* NOTICE */}
       <div className="ipl2027-notice">
-        <span>ℹ️</span>
+        <span>
+          <FontAwesomeIcon icon={faInfoCircle} />
+        </span>
         <div>
           <h3>Official Updates Only</h3>
           <p>
@@ -568,25 +587,25 @@ function IPL2027() {
       <div className="ipl2027-stats">
 
         <div className="ipl2027-stat-card">
-          <span>🔒</span>
+          <span><FontAwesomeIcon icon={faLock} /></span>
           <h3>{totalRetained}</h3>
           <p>Retained Players</p>
         </div>
 
         <div className="ipl2027-stat-card">
-          <span>🔄</span>
+          <span><FontAwesomeIcon icon={faRightLeft} /></span>
           <h3>{trades.length}</h3>
           <p>Players Traded</p>
         </div>
 
         <div className="ipl2027-stat-card">
-          <span>❌</span>
+          <span><FontAwesomeIcon icon={faBan} /></span>
           <h3>{totalReleased}</h3>
           <p>Released Players</p>
         </div>
 
         <div className="ipl2027-stat-card">
-          <span>🔨</span>
+          <span><FontAwesomeIcon icon={faGavel} /></span>
           <h3>16 DEC</h3>
           <p>2026 Auction</p>
         </div>
@@ -647,7 +666,7 @@ function IPL2027() {
               }}
             >
               <div className="ipl2027-card-icon">
-                {section.icon}
+                <FontAwesomeIcon icon={section.icon} />
               </div>
 
               <h3>{section.title}</h3>
@@ -677,13 +696,15 @@ function IPL2027() {
               className="ipl2027-close-btn"
               onClick={closeSection}
             >
-              ✕ Close
+              <FontAwesomeIcon icon={faXmark} /> Close
             </button>
 
             {/* RETENTIONS */}
             {selectedSection === 'Retentions' && (
               <div>
-                <h2>🔒 IPL 2027 Player Retentions</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faLock} /> IPL 2027 Player Retentions
+                </h2>
 
                 <p>
                   Official retained players from all 10 IPL franchises.
@@ -761,7 +782,7 @@ function IPL2027() {
                       </div>
 
                       <button onClick={() => setSelectedTeam('')}>
-                        ✕ Close
+                        <FontAwesomeIcon icon={faXmark} /> Close
                       </button>
                     </div>
 
@@ -803,12 +824,14 @@ function IPL2027() {
                                 <span className={
                                   details.isOverseas ? 'overseas' : 'indian'
                                 }>
-                                  {details.isOverseas ? '🌍 Overseas' : '🇮🇳 Indian'}
+                                  {details.isOverseas
+                                    ? <><FontAwesomeIcon icon={faGlobe} /> Overseas</>
+                                    : <><FontAwesomeIcon icon={faFlag} /> Indian</>}
                                 </span>
 
                                 {details.isTraded && (
                                   <span className="traded">
-                                    🔄 Traded
+                                    <FontAwesomeIcon icon={faRightLeft} /> Traded
                                   </span>
                                 )}
                               </div>
@@ -846,7 +869,9 @@ function IPL2027() {
             {/* TRADES */}
             {selectedSection === 'Trades' && (
               <div>
-                <h2>🔄 IPL 2027 Player Trades</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faRightLeft} /> IPL 2027 Player Trades
+                </h2>
 
                 <p>
                   {tradesLoading
@@ -895,7 +920,9 @@ function IPL2027() {
             {/* RELEASED PLAYERS */}
             {selectedSection === 'Released' && (
               <div>
-                <h2>❌ IPL 2027 Released Players</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faBan} /> IPL 2027 Released Players
+                </h2>
 
                 <p>
                   Released players from all 10 IPL franchises.
@@ -999,7 +1026,7 @@ function IPL2027() {
                       </div>
 
                       <button onClick={() => setSelectedReleasedTeam('')}>
-                        ✕ Close
+                        <FontAwesomeIcon icon={faXmark} /> Close
                       </button>
                     </div>
 
@@ -1017,7 +1044,9 @@ function IPL2027() {
                             <h3>{cleanName}</h3>
 
                             <span>
-                              {isOverseas ? '🌍 OVERSEAS' : 'RELEASED'}
+                              {isOverseas
+                                ? <><FontAwesomeIcon icon={faGlobe} /> OVERSEAS</>
+                                : 'RELEASED'}
                             </span>
                           </div>
                         )
@@ -1053,7 +1082,9 @@ function IPL2027() {
             {selectedSection === 'Auction' && (
               <div className="ipl2027-auction-tracker">
 
-                <h2>🔨 IPL 2027 Auction Results</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faGavel} /> IPL 2027 Auction Results
+                </h2>
 
                 <p>
                   16 December 2026, Goa. 68 players sold. Top buys:
@@ -1068,7 +1099,9 @@ function IPL2027() {
                   <div><span>KKR • ₹14 Cr</span><h3>Ben Stokes</h3></div>
                 </div>
 
-                <h2>🏏 Season Countdown</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faBaseballBatBall} /> Season Countdown
+                </h2>
 
                 <p>
                   Season starts {formattedSeasonDate}.
@@ -1133,7 +1166,9 @@ function IPL2027() {
             {/* TEAM PURSE */}
             {selectedSection === 'Team Purse' && (
               <div>
-                <h2>💰 IPL 2027 Team Purse</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faCoins} /> IPL 2027 Team Purse
+                </h2>
 
                 <p>
                   Team-wise remaining auction budget and available slots.
@@ -1267,7 +1302,9 @@ function IPL2027() {
             {/* SQUAD TRACKER */}
             {selectedSection === 'All' && (
               <div>
-                <h2>👥 IPL 2027 Squad Tracker</h2>
+                <h2>
+                  <FontAwesomeIcon icon={faUsers} /> IPL 2027 Squad Tracker
+                </h2>
 
                 <p>
                   Select any franchise from the Team Squad Tracker below
@@ -1346,7 +1383,7 @@ function IPL2027() {
               </div>
 
               <div className="ipl2027-confirmed">
-                ✓ Trade Entry
+                <FontAwesomeIcon icon={faCheckCircle} /> Trade Entry
               </div>
 
             </div>
@@ -1403,7 +1440,9 @@ function IPL2027() {
             >
               <h3>{team.short}</h3>
               <p>{team.name}</p>
-              <span>{team.titles} IPL Titles</span>
+              <span>
+                <FontAwesomeIcon icon={faTrophy} /> {team.titles} IPL Titles
+              </span>
               <small>
                 {getTeamPlayers(team.short).length} Retained Players
               </small>

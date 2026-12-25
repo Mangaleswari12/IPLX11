@@ -1,6 +1,23 @@
 
 import { useState, useEffect } from 'react'
 import { useLocation, Link } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faTrophy,
+  faCalendarDays,
+  faUsers,
+  faShieldHalved,
+  faScaleBalanced,
+  faCircleDot,
+  faCircleCheck,
+  faMagnifyingGlass,
+  faXmark,
+  faEye,
+  faBan,
+  faTrash,
+  faUserGroup
+} from '@fortawesome/free-solid-svg-icons'
 import { usePlayers } from '../context/PlayerContext'
 
 const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
@@ -297,7 +314,7 @@ function Admin() {
     {
       title: 'Total Players',
       count: players.length,
-      icon: '🏏',
+      icon: faBaseballBatBall,
       color: 'purple',
       link: '/manage-players',
       action: 'Manage Players'
@@ -305,7 +322,7 @@ function Admin() {
     {
       title: 'Total Teams',
       count: teams.length,
-      icon: '🏆',
+      icon: faTrophy,
       color: 'blue',
       link: '/teams',
       action: 'View Teams'
@@ -313,7 +330,7 @@ function Admin() {
     {
       title: 'Total Matches',
       count: matches.length,
-      icon: '📅',
+      icon: faCalendarDays,
       color: 'orange',
       link: '/matches',
       action: 'View Matches'
@@ -321,7 +338,7 @@ function Admin() {
     {
       title: 'Registered Users',
       count: users.length,
-      icon: '👥',
+      icon: faUsers,
       color: 'green',
       link: '#admin-users',
       action: 'View Users'
@@ -333,25 +350,25 @@ function Admin() {
     {
       title: 'Manage Players',
       description: 'Add, edit and remove IPL players.',
-      icon: '🏏',
+      icon: faBaseballBatBall,
       link: '/manage-players'
     },
     {
       title: 'Manage Teams',
       description: 'View all IPL franchises.',
-      icon: '🏆',
+      icon: faTrophy,
       link: '/teams'
     },
     {
       title: 'Match Center',
       description: 'Check live, upcoming and completed matches.',
-      icon: '📅',
+      icon: faCalendarDays,
       link: '/matches'
     },
     {
       title: 'Player Comparison',
       description: 'Compare player performance.',
-      icon: '⚔️',
+      icon: faScaleBalanced,
       link: '/compare'
     }
   ]
@@ -375,7 +392,8 @@ function Admin() {
         </div>
 
         <div className="admin-dashboard-badge">
-          <span>🛡️</span>
+          <FontAwesomeIcon icon={faShieldHalved} />
+          {' '}
           ADMIN PANEL
         </div>
       </div>
@@ -397,7 +415,7 @@ function Admin() {
               <>
                 <div className="admin-stat-top">
                   <span className="admin-stat-icon">
-                    {stat.icon}
+                    <FontAwesomeIcon icon={stat.icon} />
                   </span>
 
                   <span className="admin-stat-indicator">
@@ -448,7 +466,9 @@ function Admin() {
 
         <div className="admin-match-stats">
           <div className="admin-match-stat">
-            <span>🔴</span>
+            <span>
+              <FontAwesomeIcon icon={faCircleDot} />
+            </span>
             <div>
               <h3>{liveMatches}</h3>
               <p>Live Matches</p>
@@ -456,7 +476,9 @@ function Admin() {
           </div>
 
           <div className="admin-match-stat">
-            <span>🗓️</span>
+            <span>
+              <FontAwesomeIcon icon={faCalendarDays} />
+            </span>
             <div>
               <h3>{upcomingMatches}</h3>
               <p>Upcoming Matches</p>
@@ -464,7 +486,9 @@ function Admin() {
           </div>
 
           <div className="admin-match-stat">
-            <span>✅</span>
+            <span>
+              <FontAwesomeIcon icon={faCircleCheck} />
+            </span>
             <div>
               <h3>{completedMatches}</h3>
               <p>Completed Matches</p>
@@ -490,7 +514,7 @@ function Admin() {
               key={action.title}
             >
               <span className="admin-action-icon">
-                {action.icon}
+                <FontAwesomeIcon icon={action.icon} />
               </span>
 
               <h3>{action.title}</h3>
@@ -522,7 +546,9 @@ function Admin() {
         <div className="admin-user-summary">
 
           <div className="admin-user-summary-card">
-            <span>👥</span>
+            <span>
+              <FontAwesomeIcon icon={faUsers} />
+            </span>
             <div>
               <h3>{users.length}</h3>
               <p>Total Accounts</p>
@@ -530,7 +556,9 @@ function Admin() {
           </div>
 
           <div className="admin-user-summary-card">
-            <span>🟢</span>
+            <span>
+              <FontAwesomeIcon icon={faCircleCheck} />
+            </span>
             <div>
               <h3>{activeUsers.length}</h3>
               <p>Active Accounts</p>
@@ -538,7 +566,9 @@ function Admin() {
           </div>
 
           <div className="admin-user-summary-card">
-            <span>🔴</span>
+            <span>
+              <FontAwesomeIcon icon={faBan} />
+            </span>
             <div>
               <h3>{inactiveUsers.length}</h3>
               <p>Inactive Accounts</p>
@@ -635,6 +665,8 @@ function Admin() {
                             className="admin-view-btn"
                             onClick={() => setSelectedUser(user)}
                           >
+                            <FontAwesomeIcon icon={faEye} />
+                            {' '}
                             View
                           </button>
 
@@ -643,9 +675,19 @@ function Admin() {
                             disabled={isSelf}
                             onClick={() => handleStatusChange(user.id)}
                           >
-                            {status === 'Active'
-                              ? 'Deactivate'
-                              : 'Activate'}
+                            {status === 'Active' ? (
+                              <>
+                                <FontAwesomeIcon icon={faBan} />
+                                {' '}
+                                Deactivate
+                              </>
+                            ) : (
+                              <>
+                                <FontAwesomeIcon icon={faCircleCheck} />
+                                {' '}
+                                Activate
+                              </>
+                            )}
                           </button>
 
                           <button
@@ -653,6 +695,8 @@ function Admin() {
                             disabled={isSelf}
                             onClick={() => handleDeleteUser(user.id)}
                           >
+                            <FontAwesomeIcon icon={faTrash} />
+                            {' '}
                             Delete
                           </button>
 
@@ -666,7 +710,9 @@ function Admin() {
                 <tr>
                   <td colSpan="6">
                     <div className="admin-users-empty">
-                      <span>👥</span>
+                      <span>
+                        <FontAwesomeIcon icon={faUserGroup} />
+                      </span>
                       <h3>No Users Found</h3>
                       <p>No accounts match your search.</p>
                     </div>
@@ -695,7 +741,7 @@ function Admin() {
               className="admin-modal-close"
               onClick={() => setSelectedUser(null)}
             >
-              ✕
+              <FontAwesomeIcon icon={faXmark} />
             </button>
 
             <div className="admin-modal-avatar">

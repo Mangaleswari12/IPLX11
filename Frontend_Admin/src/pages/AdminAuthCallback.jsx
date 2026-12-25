@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faCircleCheck,
+  faCircleExclamation
+} from '@fortawesome/free-solid-svg-icons'
 
 function AdminAuthCallback() {
   const navigate = useNavigate()
@@ -29,7 +35,7 @@ function AdminAuthCallback() {
 
       try {
         const response = await fetch(
-        `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/admin-login-handoff/exchange`,
+          `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/admin-login-handoff/exchange`,
           {
             method: 'POST',
             headers: {
@@ -71,7 +77,6 @@ function AdminAuthCallback() {
 
         setSuccess(true)
 
-        // Wait 2 seconds before opening Dashboard
         setTimeout(() => {
           navigate('/admin', { replace: true })
         }, 2000)
@@ -86,53 +91,69 @@ function AdminAuthCallback() {
   }, [navigate])
 
   return (
-  <div className="admin-callback-page">
-    <div className="admin-callback-card">
+    <div className="admin-callback-page">
+      <div className="admin-callback-card">
 
-      <div className={`admin-callback-icon ${success ? 'success' : error ? 'failed' : 'loading'}`}>
-        {error ? '!' : success ? '✓' : '🏏'}
-      </div>
-
-      <h2>
-        {error
-          ? 'Login Failed'
-          : success
-            ? 'Admin Login Successful!'
-            : 'Verifying Admin Login'}
-      </h2>
-
-      <p className="admin-callback-description">
-        {error
-          ? error
-          : success
-            ? 'Your account has been verified successfully.'
-            : 'Please wait while we securely verify your account.'}
-      </p>
-
-      {!error && (
-        <>
-          <div className="admin-callback-progress">
-            <div className={`admin-callback-progress-bar ${success ? 'completed' : ''}`} />
-          </div>
-
-          <span className="admin-callback-status">
-            {success ? 'Redirecting to Admin Dashboard...' : 'VERIFYING YOUR ACCOUNT'}
-          </span>
-        </>
-      )}
-
-      {error && (
-        <a
-          href={`${import.meta.env.VITE_USER_URL || 'http://localhost:5173'}/login`}
-          className="admin-callback-button"
+        <div
+          className={`admin-callback-icon ${
+            success ? 'success' : error ? 'failed' : 'loading'
+          }`}
         >
-          BACK TO LOGIN
-        </a>
-      )}
+          {error ? (
+            <FontAwesomeIcon icon={faCircleExclamation} />
+          ) : success ? (
+            <FontAwesomeIcon icon={faCircleCheck} />
+          ) : (
+            <FontAwesomeIcon icon={faBaseballBatBall} />
+          )}
+        </div>
 
+        <h2>
+          {error
+            ? 'Login Failed'
+            : success
+              ? 'Admin Login Successful!'
+              : 'Verifying Admin Login'}
+        </h2>
+
+        <p className="admin-callback-description">
+          {error
+            ? error
+            : success
+              ? 'Your account has been verified successfully.'
+              : 'Please wait while we securely verify your account.'}
+        </p>
+
+        {!error && (
+          <>
+            <div className="admin-callback-progress">
+              <div
+                className={`admin-callback-progress-bar ${
+                  success ? 'completed' : ''
+                }`}
+              />
+            </div>
+
+            <span className="admin-callback-status">
+              {success
+                ? 'Redirecting to Admin Dashboard...'
+                : 'VERIFYING YOUR ACCOUNT'}
+            </span>
+          </>
+        )}
+
+        {error && (
+          <a
+            href={`${import.meta.env.VITE_USER_URL || 'http://localhost:5173'}/login`}
+            className="admin-callback-button"
+          >
+            BACK TO LOGIN
+          </a>
+        )}
+
+      </div>
     </div>
-  </div>
-)
+  )
 }
 
 export default AdminAuthCallback

@@ -1,10 +1,19 @@
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { loginAdmin } from '../data/auth'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons'
 
 function Login() {
   const navigate = useNavigate()
+    // APPLY SAVED THEME ON ADMIN LOGIN PAGE
+  useEffect(() => {
+    const savedTheme = localStorage.getItem('iplx11-theme') || 'dark'
+
+    document.body.classList.remove('dark-theme', 'light-theme')
+    document.body.classList.add(`${savedTheme}-theme`)
+  }, [])
 
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
@@ -74,7 +83,7 @@ function Login() {
 
           <label>Password</label>
 
-          <div className="admin-password-field">
+          <div className="auth-password-wrapper">
 
             <input
               type={showPassword ? 'text' : 'password'}
@@ -89,9 +98,13 @@ function Login() {
 
             <button
               type="button"
+              className="auth-password-toggle"
               onClick={() => setShowPassword(!showPassword)}
+              aria-label={showPassword ? 'Hide password' : 'Show password'}
             >
-              {showPassword ? 'Hide' : 'Show'}
+              <FontAwesomeIcon
+                icon={showPassword ? faEyeSlash : faEye}
+              />
             </button>
 
           </div>
@@ -124,8 +137,6 @@ function Login() {
         </p>
 
       </div>
-
-      {/* ADMIN LOGIN SUCCESS POPUP */}
 
       {showSuccess && (
         <div className="admin-callback-page">

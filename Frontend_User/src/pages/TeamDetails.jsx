@@ -1,20 +1,29 @@
+
 import { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faLocationDot,
+  faLandmark,
+  faArrowLeft,
+  faRotate,
+  faMagnifyingGlass,
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
-const teamEmojis = {
-  CSK: '🦁',
-  MI: '🔵',
-  RCB: '👑',
-  KKR: '🏇',
-  SRH: '🦅',
-  RR: '👑',
-  DC: '🏏',
-  PBKS: '🐯',
-  GT: '🛡️',
-  LSG: '🦅',
+const TEAM_LOGOS = {
+  CSK: 'https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png',
+  MI: 'https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png',
+  RCB: 'https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png',
+  KKR: 'https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png',
+  SRH: 'https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png',
+  RR: 'https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png',
+  DC: 'https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png',
+  PBKS: 'https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png',
+  GT: 'https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png',
+  LSG: 'https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png',
 }
 
 function TeamDetails() {
@@ -51,7 +60,7 @@ function TeamDetails() {
           city: teamData.city,
           ground: teamData.ground,
           titles: teamData.titles ?? 0,
-          emoji: teamEmojis[teamData.short_name] || '🏏',
+          logo: TEAM_LOGOS[teamData.short_name],
         })
 
       } catch (err) {
@@ -81,7 +90,7 @@ function TeamDetails() {
         <h2>{error || 'Team not found!'}</h2>
 
         <Link to="/teams" className="back-btn">
-          ← Back to Teams
+          <FontAwesomeIcon icon={faArrowLeft} /> Back to Teams
         </Link>
       </div>
     )
@@ -105,7 +114,6 @@ function TeamDetails() {
 
   // SEARCH AND FILTER
   const filteredPlayers = teamPlayers.filter(player => {
-
     const matchesSearch =
       player.name?.toLowerCase().includes(search.toLowerCase())
 
@@ -129,14 +137,22 @@ function TeamDetails() {
 
       {/* BACK BUTTON */}
       <Link to="/teams" className="back-btn">
-        ← Back to Teams
+        <FontAwesomeIcon icon={faArrowLeft} /> Back to Teams
       </Link>
 
       {/* TEAM HEADER */}
       <div className="team-details-header">
 
         <div className="team-details-logo">
-          {team.emoji}
+          {team.logo && (
+            <img
+              src={team.logo}
+              alt={`${team.name} logo`}
+              onError={e => {
+                e.currentTarget.style.display = 'none'
+              }}
+            />
+          )}
         </div>
 
         <div className="team-details-info">
@@ -145,9 +161,13 @@ function TeamDetails() {
 
           <h1>{team.name}</h1>
 
-          <span>📍 {team.city}</span>
+          <span>
+            <FontAwesomeIcon icon={faLocationDot} /> {team.city}
+          </span>
 
-          <span>🏟️ {team.ground}</span>
+          <span>
+            <FontAwesomeIcon icon={faLandmark} /> {team.ground}
+          </span>
 
         </div>
 
@@ -190,12 +210,16 @@ function TeamDetails() {
       {/* SEARCH AND FILTER */}
       <div className="team-player-controls">
 
-        <input
-          type="text"
-          placeholder="Search players by name..."
-          value={search}
-          onChange={e => setSearch(e.target.value)}
-        />
+        <div className="team-player-search">
+          <FontAwesomeIcon icon={faMagnifyingGlass} />
+
+          <input
+            type="text"
+            placeholder="Search players by name..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+          />
+        </div>
 
         <select
           value={roleFilter}
@@ -214,7 +238,7 @@ function TeamDetails() {
             className="team-player-reset"
             onClick={resetFilters}
           >
-            Reset
+            <FontAwesomeIcon icon={faRotate} /> Reset
           </button>
         )}
 

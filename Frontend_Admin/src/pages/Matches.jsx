@@ -1,4 +1,15 @@
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faPlus,
+  faMagnifyingGlass,
+  faLandmark,
+  faCalendarDays,
+  faEye,
+  faPen,
+  faTrash,
+  faRotate
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/matches/`
 
@@ -303,15 +314,15 @@ function Matches() {
       </div>
 
       <div className="add-match-wrapper">
-  <button
-    type="button"
-    className="add-match-btn"
-    onClick={handleAdd}
-  >
-    <span>＋</span>
-    ADD NEW MATCH
-  </button>
-</div>
+        <button
+          type="button"
+          className="add-match-btn"
+          onClick={handleAdd}
+        >
+          <FontAwesomeIcon icon={faPlus} />
+          {' '}ADD NEW MATCH
+        </button>
+      </div>
 
       {error && (
         <div style={{ color: '#ff5555', padding: '12px' }}>
@@ -321,7 +332,7 @@ function Matches() {
             onClick={fetchMatches}
             style={{ marginLeft: '10px' }}
           >
-            Retry
+            <FontAwesomeIcon icon={faRotate} /> Retry
           </button>
         </div>
       )}
@@ -355,12 +366,15 @@ function Matches() {
           </div>
 
           <div className="teams-controls">
-            <input
-              type="text"
-              placeholder="Search team or venue..."
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-            />
+            <div className="admin-match-search">
+              <FontAwesomeIcon icon={faMagnifyingGlass} />
+              <input
+                type="text"
+                placeholder="Search team or venue..."
+                value={search}
+                onChange={e => setSearch(e.target.value)}
+              />
+            </div>
 
             <select
               value={statusFilter}
@@ -407,10 +421,15 @@ function Matches() {
                     </p>
                   </div>
 
-                  <p>🏟️ {match.venue}</p>
+                  <p>
+                    <FontAwesomeIcon icon={faLandmark} /> {match.venue}
+                  </p>
 
                   {match.date && (
-                    <p>📅 {match.date} | {match.time}</p>
+                    <p>
+                      <FontAwesomeIcon icon={faCalendarDays} />{' '}
+                      {match.date} | {match.time}
+                    </p>
                   )}
 
                   {match.result && (
@@ -424,21 +443,21 @@ function Matches() {
                       type="button"
                       onClick={() => setSelectedMatch(match)}
                     >
-                      View
+                      <FontAwesomeIcon icon={faEye} /> View
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleEdit(match)}
                     >
-                      Edit
+                      <FontAwesomeIcon icon={faPen} /> Edit
                     </button>
 
                     <button
                       type="button"
                       onClick={() => handleDelete(match.id)}
                     >
-                      Delete
+                      <FontAwesomeIcon icon={faTrash} /> Delete
                     </button>
                   </div>
                 </div>
@@ -615,8 +634,15 @@ function Matches() {
             <p><strong>Team 1 Overs:</strong> {selectedMatch.overs1 || '-'}</p>
             <p><strong>Team 2 Score:</strong> {selectedMatch.score2 || '-'}</p>
             <p><strong>Team 2 Overs:</strong> {selectedMatch.overs2 || '-'}</p>
-            <p><strong>Venue:</strong> {selectedMatch.venue}</p>
-            <p><strong>Date:</strong> {selectedMatch.date || '-'}</p>
+            <p>
+              <strong>Venue:</strong>{' '}
+              <FontAwesomeIcon icon={faLandmark} /> {selectedMatch.venue}
+            </p>
+            <p>
+              <strong>Date:</strong>{' '}
+              <FontAwesomeIcon icon={faCalendarDays} />{' '}
+              {selectedMatch.date || '-'}
+            </p>
             <p><strong>Time:</strong> {selectedMatch.time || '-'}</p>
             <p><strong>Result:</strong> {selectedMatch.result || '-'}</p>
 
@@ -625,7 +651,7 @@ function Matches() {
                 type="button"
                 onClick={() => handleEdit(selectedMatch)}
               >
-                Edit Match
+                <FontAwesomeIcon icon={faPen} /> Edit Match
               </button>
 
               <button

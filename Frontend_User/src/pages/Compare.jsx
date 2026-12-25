@@ -1,5 +1,16 @@
 import { useState, useEffect, useCallback } from 'react'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faTrophy,
+  faHandshake,
+  faChartBar,
+  faSave,
+  faTrash,
+  faClock,
+  faUser,
+  faScaleBalanced
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/comparison-history/`
 
@@ -474,7 +485,9 @@ function Compare() {
                       winner === 'tie' ? 'stat-tie' : ''
                     }>
                       {displayValue(firstStats[stat])}
-                      {winner === 'first' && ' 🏆'}
+                      {winner === 'first' && (
+                        <> <FontAwesomeIcon icon={faTrophy} /></>
+                      )}
                     </span>
 
                     <strong>{label}</strong>
@@ -484,7 +497,9 @@ function Compare() {
                       winner === 'tie' ? 'stat-tie' : ''
                     }>
                       {displayValue(secondStats[stat])}
-                      {winner === 'second' && ' 🏆'}
+                      {winner === 'second' && (
+                        <> <FontAwesomeIcon icon={faTrophy} /></>
+                      )}
                     </span>
 
                   </div>
@@ -495,8 +510,13 @@ function Compare() {
           </div>
 
           <div className="winner-guide">
-            <span>🏆 Highlighted value = Better statistic</span>
-            <span>🤝 Tie = Equal statistic</span>
+            <span>
+              <FontAwesomeIcon icon={faTrophy} /> Highlighted value = Better statistic
+            </span>
+
+            <span>
+              <FontAwesomeIcon icon={faHandshake} /> Tie = Equal statistic
+            </span>
           </div>
 
           {/* SAVE COMPARISON */}
@@ -507,6 +527,8 @@ function Compare() {
               onClick={saveComparison}
               disabled={saving}
             >
+              <FontAwesomeIcon icon={faSave} />
+              {' '}
               {saving ? 'Saving...' : 'Save Comparison'}
             </button>
 
@@ -524,7 +546,9 @@ function Compare() {
         <div className="comparison-history-heading">
           <div>
             <p>YOUR PREVIOUS COMPARISONS</p>
-            <h2>Comparison History</h2>
+            <h2>
+              <FontAwesomeIcon icon={faClock} /> Comparison History
+            </h2>
           </div>
 
           {history.length > 0 && (
@@ -532,14 +556,16 @@ function Compare() {
               type="button"
               onClick={clearHistory}
             >
-              Clear All
+              <FontAwesomeIcon icon={faTrash} /> Clear All
             </button>
           )}
         </div>
 
         {!token ? (
 
-          <p>Please login to view your comparison history.</p>
+          <p>
+            <FontAwesomeIcon icon={faUser} /> Please login to view your comparison history.
+          </p>
 
         ) : historyLoading ? (
 
@@ -582,7 +608,7 @@ function Compare() {
                   type="button"
                   onClick={() => deleteHistory(item.id)}
                 >
-                  Delete
+                  <FontAwesomeIcon icon={faTrash} /> Delete
                 </button>
 
               </div>

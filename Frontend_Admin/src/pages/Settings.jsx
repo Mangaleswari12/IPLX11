@@ -1,4 +1,13 @@
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faGear,
+  faUser,
+  faShieldHalved,
+  faBell,
+  faLock,
+  faFloppyDisk
+} from '@fortawesome/free-solid-svg-icons'
 
 const API = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/settings/`
 
@@ -25,22 +34,21 @@ function Settings() {
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
 
- const getHeaders = () => {
-  const token = sessionStorage.getItem('iplx11-admin-token')
+  const getHeaders = () => {
+    const token = sessionStorage.getItem('iplx11-admin-token')
 
-  if (!token) {
-    throw new Error('Admin session expired. Please login again.')
-  }
+    if (!token) {
+      throw new Error('Admin session expired. Please login again.')
+    }
 
-  return {
-    'Content-Type': 'application/json',
-    Authorization: `Bearer ${token}`
+    return {
+      'Content-Type': 'application/json',
+      Authorization: `Bearer ${token}`
+    }
   }
-}
 
   // LOAD SETTINGS FROM DATABASE
   const loadSettings = async () => {
-
     try {
       setLoading(true)
       setError('')
@@ -86,7 +94,6 @@ function Settings() {
 
   // UPDATE SETTINGS
   const updateSetting = (key, value) => {
-
     setSettings(prev => ({
       ...prev,
       [key]: value
@@ -97,7 +104,6 @@ function Settings() {
 
   // SAVE SETTINGS TO DATABASE
   const saveSettings = async () => {
-
     try {
       setSaving(true)
       setError('')
@@ -132,7 +138,6 @@ function Settings() {
 
   // RESET SETTINGS
   const resetSettings = async () => {
-
     const confirmReset = window.confirm(
       'Are you sure you want to reset all settings?'
     )
@@ -188,7 +193,7 @@ function Settings() {
         </div>
 
         <div className="settings-header-icon">
-          ⚙️
+          <FontAwesomeIcon icon={faGear} />
         </div>
       </div>
 
@@ -205,7 +210,10 @@ function Settings() {
       <section className="settings-card">
 
         <div className="settings-card-heading">
-          <span>👤</span>
+          <span>
+            <FontAwesomeIcon icon={faUser} />
+          </span>
+
           <div>
             <h2>Admin Profile</h2>
             <p>Your administrator account information.</p>
@@ -221,7 +229,10 @@ function Settings() {
           <div>
             <h3>{admin.name}</h3>
             <p>@{admin.username}</p>
-            <span>🛡️ Administrator Account</span>
+
+            <span>
+              <FontAwesomeIcon icon={faShieldHalved} /> Administrator Account
+            </span>
           </div>
 
         </div>
@@ -266,7 +277,10 @@ function Settings() {
       <section className="settings-card">
 
         <div className="settings-card-heading">
-          <span>🔔</span>
+          <span>
+            <FontAwesomeIcon icon={faBell} />
+          </span>
+
           <div>
             <h2>Notification Settings</h2>
             <p>Manage admin notification preferences.</p>
@@ -328,7 +342,10 @@ function Settings() {
       <section className="settings-card">
 
         <div className="settings-card-heading">
-          <span>🔒</span>
+          <span>
+            <FontAwesomeIcon icon={faLock} />
+          </span>
+
           <div>
             <h2>Security & Maintenance</h2>
             <p>Manage website maintenance preferences.</p>
@@ -372,7 +389,8 @@ function Settings() {
           type="button"
           disabled={saving}
         >
-          💾 {saving ? 'Saving...' : 'Save Settings'}
+          <FontAwesomeIcon icon={faFloppyDisk} />
+          {' '}{saving ? 'Saving...' : 'Save Settings'}
         </button>
 
       </div>

@@ -1,6 +1,20 @@
 import { useEffect, useState, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faBaseballBatBall,
+  faTrophy,
+  faFire,
+  faChartLine,
+  faBolt,
+  faBuilding,
+  faScaleBalanced,
+  faBullseye,
+  faClipboardList,
+  faArrowRight,
+  faArrowUpRightFromSquare
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
@@ -30,37 +44,39 @@ function Home() {
       })
     }
   }
-// Automatic Featured Players Carousel
-useEffect(() => {
-  const carousel = carouselRef.current
 
-  if (!carousel || featuredPlayers.length <= 1) return
+  // Automatic Featured Players Carousel
+  useEffect(() => {
+    const carousel = carouselRef.current
 
-  const interval = setInterval(() => {
-    const firstCard = carousel.querySelector('.iplx-home-player-card')
+    if (!carousel || featuredPlayers.length <= 1) return
 
-    if (!firstCard) return
+    const interval = setInterval(() => {
+      const firstCard = carousel.querySelector('.iplx-home-player-card')
 
-    const cardWidth = firstCard.offsetWidth
-    const gap = 20
+      if (!firstCard) return
 
-    const maxScroll = carousel.scrollWidth - carousel.clientWidth
+      const cardWidth = firstCard.offsetWidth
+      const gap = 20
 
-    if (carousel.scrollLeft >= maxScroll - 5) {
-      carousel.scrollTo({
-        left: 0,
-        behavior: 'smooth'
-      })
-    } else {
-      carousel.scrollBy({
-        left: cardWidth + gap,
-        behavior: 'smooth'
-      })
-    }
-  }, 3000)
+      const maxScroll = carousel.scrollWidth - carousel.clientWidth
 
-  return () => clearInterval(interval)
-}, [featuredPlayers.length])
+      if (carousel.scrollLeft >= maxScroll - 5) {
+        carousel.scrollTo({
+          left: 0,
+          behavior: 'smooth'
+        })
+      } else {
+        carousel.scrollBy({
+          left: cardWidth + gap,
+          behavior: 'smooth'
+        })
+      }
+    }, 3000)
+
+    return () => clearInterval(interval)
+  }, [featuredPlayers.length])
+
   // Fetch Teams
   useEffect(() => {
     const fetchTeams = async () => {
@@ -121,6 +137,7 @@ useEffect(() => {
       {/* HERO SECTION */}
       <section className="iplx-home-hero">
         <div className="iplx-home-hero-content">
+
           <span className="iplx-home-tag">
             THE ULTIMATE IPL EXPERIENCE
           </span>
@@ -150,19 +167,26 @@ useEffect(() => {
           </div>
 
           <div className="iplx-home-hero-bottom">
-            <span>🏏 THE GAME NEVER STOPS</span>
+            <span>
+              <FontAwesomeIcon icon={faBaseballBatBall} /> THE GAME NEVER STOPS
+            </span>
             <span>EST. IPLX11</span>
           </div>
         </div>
 
         <div className="iplx-home-hero-visual">
+
           <div className="iplx-home-orbit orbit-one"></div>
           <div className="iplx-home-orbit orbit-two"></div>
 
-          <div className="iplx-home-ball">🏏</div>
+          <div className="iplx-home-ball">
+            <FontAwesomeIcon icon={faBaseballBatBall} />
+          </div>
 
           <div className="iplx-home-floating-card card-one">
-            <span>🏆</span>
+            <span>
+              <FontAwesomeIcon icon={faTrophy} />
+            </span>
             <div>
               <strong>10 TEAMS</strong>
               <small>One League</small>
@@ -170,7 +194,9 @@ useEffect(() => {
           </div>
 
           <div className="iplx-home-floating-card card-two">
-            <span>🔥</span>
+            <span>
+              <FontAwesomeIcon icon={faFire} />
+            </span>
             <div>
               <strong>IPL ACTION</strong>
               <small>All in one place</small>
@@ -183,8 +209,11 @@ useEffect(() => {
 
       {/* QUICK STATS */}
       <section className="iplx-home-stats">
+
         <div className="iplx-home-stat">
-          <span>🏆</span>
+          <span>
+            <FontAwesomeIcon icon={faTrophy} />
+          </span>
           <div>
             <h2>{teams.length}</h2>
             <p>IPL TEAMS</p>
@@ -192,7 +221,9 @@ useEffect(() => {
         </div>
 
         <div className="iplx-home-stat">
-          <span>🏏</span>
+          <span>
+            <FontAwesomeIcon icon={faBaseballBatBall} />
+          </span>
           <div>
             <h2>{players.length}+</h2>
             <p>PLAYERS</p>
@@ -200,7 +231,9 @@ useEffect(() => {
         </div>
 
         <div className="iplx-home-stat">
-          <span>📊</span>
+          <span>
+            <FontAwesomeIcon icon={faChartLine} />
+          </span>
           <div>
             <h2>ALL</h2>
             <p>PLAYER STATS</p>
@@ -208,12 +241,15 @@ useEffect(() => {
         </div>
 
         <div className="iplx-home-stat">
-          <span>⚡</span>
+          <span>
+            <FontAwesomeIcon icon={faBolt} />
+          </span>
           <div>
             <h2>IPL</h2>
             <p>CRICKET HUB</p>
           </div>
         </div>
+
       </section>
 
       {/* FEATURED PLAYERS CAROUSEL */}
@@ -258,7 +294,9 @@ useEffect(() => {
                   {player.image ? (
                     <img src={player.image} alt={player.name} />
                   ) : (
-                    <span>🏏</span>
+                    <span>
+                      <FontAwesomeIcon icon={faBaseballBatBall} />
+                    </span>
                   )}
 
                   <span className="iplx-home-player-number">
@@ -274,7 +312,9 @@ useEffect(() => {
 
                   <div className="iplx-home-player-team">
                     {player.team || 'IPL Player'}
-                    <span>↗</span>
+                    <span>
+                      <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+                    </span>
                   </div>
                 </div>
               </Link>
@@ -301,6 +341,7 @@ useEffect(() => {
 
       {/* TEAMS SECTION */}
       <section className="iplx-home-teams-section">
+
         <div className="iplx-home-section-heading iplx-home-reveal">
           <div>
             <span className="iplx-home-subtitle">TEN TEAMS. ONE BATTLE.</span>
@@ -324,13 +365,17 @@ useEffect(() => {
                 0{index + 1}
               </div>
 
-              <div className="iplx-home-team-icon">🏆</div>
+              <div className="iplx-home-team-icon">
+                <FontAwesomeIcon icon={faTrophy} />
+              </div>
 
               <h3>{team.name}</h3>
 
               <p>{team.short_name || team.city || 'IPL Franchise'}</p>
 
-              <span className="iplx-home-team-arrow">↗</span>
+              <span className="iplx-home-team-arrow">
+                <FontAwesomeIcon icon={faArrowUpRightFromSquare} />
+              </span>
             </Link>
           ))}
         </div>
@@ -338,6 +383,7 @@ useEffect(() => {
 
       {/* IPL 2027 SECTION */}
       <section className="iplx-home-2027-section iplx-home-reveal">
+
         <div className="iplx-home-2027-content">
           <span className="iplx-home-subtitle">
             THE NEXT CHAPTER BEGINS
@@ -358,10 +404,12 @@ useEffect(() => {
         </div>
 
         <div className="iplx-home-2027-number">2027</div>
+
       </section>
 
       {/* EXPLORE SECTION */}
       <section className="iplx-home-section">
+
         <div className="iplx-home-section-heading iplx-home-reveal">
           <div>
             <span className="iplx-home-subtitle">EXPLORE IPLX11</span>
@@ -371,38 +419,49 @@ useEffect(() => {
         </div>
 
         <div className="iplx-home-explore-grid">
+
           <Link to="/matches" className="iplx-home-explore-card iplx-home-reveal">
-            <span>🏟️</span>
+            <span>
+              <FontAwesomeIcon icon={faBuilding} />
+            </span>
             <h3>Match Centre</h3>
             <p>Explore IPL match information.</p>
             <b>Explore →</b>
           </Link>
 
           <Link to="/compare" className="iplx-home-explore-card iplx-home-reveal">
-            <span>⚔️</span>
+            <span>
+              <FontAwesomeIcon icon={faScaleBalanced} />
+            </span>
             <h3>Player Comparison</h3>
             <p>Compare your favourite players.</p>
             <b>Compare →</b>
           </Link>
 
           <Link to="/fan-zone" className="iplx-home-explore-card iplx-home-reveal">
-            <span>🎯</span>
+            <span>
+              <FontAwesomeIcon icon={faBullseye} />
+            </span>
             <h3>Fan Zone</h3>
             <p>Polls, quizzes and fan activities.</p>
             <b>Join Now →</b>
           </Link>
 
           <Link to="/ipl-2027" className="iplx-home-explore-card iplx-home-reveal">
-            <span>📋</span>
+            <span>
+              <FontAwesomeIcon icon={faClipboardList} />
+            </span>
             <h3>IPL 2027 Tracker</h3>
             <p>Track the upcoming IPL season.</p>
             <b>View Tracker →</b>
           </Link>
+
         </div>
       </section>
 
       {/* FINAL BANNER */}
       <section className="iplx-home-final-banner iplx-home-reveal">
+
         <span>THIS IS MORE THAN CRICKET</span>
 
         <h2>
@@ -417,6 +476,7 @@ useEffect(() => {
         <Link to="/teams" className="iplx-home-primary-btn">
           Start Exploring <span>→</span>
         </Link>
+
       </section>
 
     </div>

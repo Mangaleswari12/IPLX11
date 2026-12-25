@@ -10824,7 +10824,7 @@ body.light-theme {
 
 /* PASSWORD TOGGLE */
 .auth-password-toggle {
-  color: var(--iplx-auth-text) !important;
+  color: #ffffff !important;
 }
 
 /* AUTH LINKS */
@@ -11141,4 +11141,163 @@ body.light-theme {
 .auth-modal .auth-form-group input::placeholder {
   color: #aaa3b9 !important;
   opacity: 1;
+}
+/* IPL TEAM LOGO WHITE CIRCLE */
+
+/* .team-logo {
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  padding: 14px;
+  overflow: hidden;
+}
+
+.team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+} */
+ .team-logo {
+  width: 110px;
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 18px;
+  background: transparent;
+  overflow: visible;
+}
+
+.team-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: radial-gradient(circle, #ffffff 0%, #ffffff 65%, transparent 66%);
+  border-radius: 50%;
+  padding: 0;
+}
+.matches-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.matches-search > svg {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  color: #888;
+  pointer-events: none;
+}
+
+.matches-search input {
+  width: 100%;
+  padding: 12px 14px 12px 42px !important;
+  box-sizing: border-box;
+}
+/* ========================================
+   IPLX11 SIDEBAR BRAND LOGO
+======================================== */
+
+.sidebar-logo {
+  width: 100%;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+
+.sidebar-brand-logo {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  height: 85px;
+  object-fit: contain;
+  object-position: center;
+  transform: translateY(-8px);
+}
+
+/* ========================================
+   MOBILE RESPONSIVE LOGO
+======================================== */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    height: 85px;
+    padding: 8px 15px;
+  }
+
+  .sidebar-brand-logo {
+    width: 100%;
+    max-width: 190px;
+    height: 72px;
+    object-fit: contain;
+    transform: translateY(-6px);
+  }
+}
+/* ========================================
+   MOBILE SIDEBAR LOGO FIX
+======================================== */
+
+@media (max-width: 768px) {
+
+  .sidebar-logo {
+    width: 100%;
+    height: 100px !important;
+    min-height: 100px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 15px;
+    overflow: visible;
+    position: relative;
+  }
+
+  .sidebar-brand-logo {
+    width: 100%;
+    max-width: 190px;
+    height: 80px;
+    object-fit: contain;
+    object-position: center;
+    transform: none !important;
+    display: block;
+    position: relative;
+  }
+
+}
+/* MOBILE LOGO POSITION FIX */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    padding-top: 25px !important;
+    align-items: center !important;
+  }
+
+  .sidebar-brand-logo {
+    transform: translateY(15px) !important;
+  }
+}
+/* MOBILE SIDEBAR LOGO - MOVE DOWN */
+
+@media (max-width: 768px) {
+  .sidebar-logo {
+    transform: translateY(35px) !important;
+    position: relative !important;
+    z-index: 5;
+  }
+
+  .sidebar-brand-logo {
+    transform: none !important;
+  }
 }

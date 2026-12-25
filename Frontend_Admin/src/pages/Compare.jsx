@@ -1,6 +1,14 @@
-
 import { useState, useEffect, useCallback } from 'react'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faTrophy,
+  faFloppyDisk,
+  faDownload,
+  faHandshake,
+  faClipboardList,
+  faTrash
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/comparison-history/`
 
@@ -442,14 +450,14 @@ function Compare() {
               onClick={saveComparison}
               type="button"
             >
-              💾 Save Comparison
+              <FontAwesomeIcon icon={faFloppyDisk} /> Save Comparison
             </button>
 
             <button
               onClick={exportComparison}
               type="button"
             >
-              📥 Export Report
+              <FontAwesomeIcon icon={faDownload} /> Export Report
             </button>
 
           </div>
@@ -524,7 +532,9 @@ function Compare() {
                       winner === 'tie' ? 'stat-tie' : ''
                     }>
                       {displayValue(firstStats[stat])}
-                      {winner === 'first' && ' 🏆'}
+                      {winner === 'first' && (
+                        <> <FontAwesomeIcon icon={faTrophy} /></>
+                      )}
                     </span>
 
                     <strong>{label}</strong>
@@ -534,7 +544,9 @@ function Compare() {
                       winner === 'tie' ? 'stat-tie' : ''
                     }>
                       {displayValue(secondStats[stat])}
-                      {winner === 'second' && ' 🏆'}
+                      {winner === 'second' && (
+                        <> <FontAwesomeIcon icon={faTrophy} /></>
+                      )}
                     </span>
 
                   </div>
@@ -545,8 +557,12 @@ function Compare() {
           </div>
 
           <div className="winner-guide">
-            <span>🏆 Highlighted value = Better statistic</span>
-            <span>🤝 Tie = Equal statistic</span>
+            <span>
+              <FontAwesomeIcon icon={faTrophy} /> Highlighted value = Better statistic
+            </span>
+            <span>
+              <FontAwesomeIcon icon={faHandshake} /> Tie = Equal statistic
+            </span>
           </div>
 
         </>
@@ -559,7 +575,9 @@ function Compare() {
 
         <div className="history-heading">
           <div>
-            <h2>📋 Comparison History</h2>
+            <h2>
+              <FontAwesomeIcon icon={faClipboardList} /> Comparison History
+            </h2>
             <p>Previously saved player comparisons</p>
           </div>
 
@@ -619,7 +637,7 @@ function Compare() {
                   type="button"
                   title="Delete"
                 >
-                  🗑️
+                  <FontAwesomeIcon icon={faTrash} />
                 </button>
 
               </div>

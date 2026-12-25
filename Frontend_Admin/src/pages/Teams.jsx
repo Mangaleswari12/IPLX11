@@ -1,4 +1,18 @@
 import { useState, useEffect } from 'react'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faPlus,
+  faRotate,
+  faLocationDot,
+  faLandmark,
+  faTrophy,
+  faEye,
+  faPen,
+  faTrash,
+  faXmark,
+  faMagnifyingGlass,
+  faShieldHalved
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = `${import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'}/teams/`
 
@@ -16,17 +30,17 @@ export const teams = [
   { id: 10, name: 'Lucknow Super Giants', short: 'LSG', city: 'Lucknow', ground: 'BRSABV Ekana Stadium', titles: 0, emoji: '🦅' },
 ]
 
-const emojiMap = {
-  CSK: '🦁',
-  MI: '🔵',
-  RCB: '👑',
-  KKR: '🏇',
-  SRH: '🦅',
-  RR: '👑',
-  DC: '🏏',
-  PBKS: '🐯',
-  GT: '🛡️',
-  LSG: '🦅',
+const TEAM_LOGOS = {
+  CSK: 'https://documents.iplt20.com/ipl/CSK/logos/Logooutline/CSKoutline.png',
+  MI: 'https://documents.iplt20.com/ipl/MI/Logos/Logooutline/MIoutline.png',
+  RCB: 'https://documents.iplt20.com/ipl/RCB/Logos/Logooutline/RCBoutline.png',
+  KKR: 'https://documents.iplt20.com/ipl/KKR/Logos/Logooutline/KKRoutline.png',
+  SRH: 'https://documents.iplt20.com/ipl/SRH/Logos/Logooutline/SRHoutline.png',
+  RR: 'https://documents.iplt20.com/ipl/RR/Logos/Logooutline/RRoutline.png',
+  DC: 'https://documents.iplt20.com/ipl/DC/Logos/LogoOutline/DCoutline.png',
+  PBKS: 'https://documents.iplt20.com/ipl/PBKS/Logos/Logooutline/PBKSoutline.png',
+  GT: 'https://documents.iplt20.com/ipl/GT/Logos/Logooutline/GToutline.png',
+  LSG: 'https://documents.iplt20.com/ipl/LSG/Logos/Logooutline/LSGoutline.png',
 }
 
 const emptyTeam = {
@@ -35,7 +49,24 @@ const emptyTeam = {
   city: '',
   ground: '',
   titles: 0,
-  emoji: '🏏',
+}
+
+function TeamLogo({ short, large = false }) {
+  const [imageError, setImageError] = useState(false)
+
+  return (
+    <div className={`team-logo ${large ? 'team-logo-large' : ''}`}>
+      {!imageError && TEAM_LOGOS[short] ? (
+        <img
+          src={TEAM_LOGOS[short]}
+          alt={`${short} team logo`}
+          onError={() => setImageError(true)}
+        />
+      ) : (
+        <span className="team-logo-fallback">{short}</span>
+      )}
+    </div>
+  )
 }
 
 function Teams() {
@@ -72,7 +103,6 @@ function Teams() {
     city: team.city || '',
     ground: team.ground || '',
     titles: Number(team.titles || 0),
-    emoji: emojiMap[team.short_name] || '🏏',
   })
 
   // FETCH TEAMS FROM DATABASE
@@ -159,7 +189,6 @@ function Teams() {
       city: team.city,
       ground: team.ground,
       titles: team.titles,
-      emoji: team.emoji,
     })
 
     setShowForm(true)
@@ -292,13 +321,13 @@ function Teams() {
 
       {/* ADD TEAM BUTTON */}
       <div style={{ marginBottom: '25px' }}>
-       <button
-  type="button"
-  className="add-team-btn"
-  onClick={handleAddTeam}
->
-  + Add New Team
-</button>
+        <button
+          type="button"
+          className="add-team-btn"
+          onClick={handleAddTeam}
+        >
+          <FontAwesomeIcon icon={faPlus} /> Add New Team
+        </button>
       </div>
 
       {/* LOADING */}
@@ -382,7 +411,7 @@ function Teams() {
               onClick={resetFilters}
               className="teams-reset-btn"
             >
-              Reset Filters
+              <FontAwesomeIcon icon={faRotate} /> Reset Filters
             </button>
           </div>
 
@@ -395,9 +424,8 @@ function Teams() {
             {sortedTeams.length > 0 ? (
               sortedTeams.map(team => (
                 <div className="team-card" key={team.id}>
-                  <div className="team-logo">
-                    {team.emoji}
-                  </div>
+
+                  <TeamLogo short={team.short} />
 
                   <div className="team-info">
                     <span className="team-short">
@@ -406,33 +434,41 @@ function Teams() {
 
                     <h2>{team.name}</h2>
 
-                    <p>📍 {team.city}</p>
-                    <p>🏟️ {team.ground}</p>
+                    <p>
+                      <FontAwesomeIcon icon={faLocationDot} /> {team.city}
+                    </p>
+
+                    <p>
+                      <FontAwesomeIcon icon={faLandmark} /> {team.ground}
+                    </p>
 
                     <div className="team-titles">
-                      🏆 IPL Titles: {team.titles}
+                      <FontAwesomeIcon icon={faTrophy} /> IPL Titles: {team.titles}
                     </div>
 
                     <div className="team-admin-buttons">
                       <button
                         type="button"
                         onClick={() => setSelectedTeam(team)}
+                        title="View Team"
                       >
-                        View Team
+                        <FontAwesomeIcon icon={faEye} /> View
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleEditTeam(team)}
+                        title="Edit Team"
                       >
-                        Edit
+                        <FontAwesomeIcon icon={faPen} /> Edit
                       </button>
 
                       <button
                         type="button"
                         onClick={() => handleDeleteTeam(team.id)}
+                        title="Delete Team"
                       >
-                        Delete
+                        <FontAwesomeIcon icon={faTrash} /> Delete
                       </button>
                     </div>
                   </div>
@@ -444,7 +480,7 @@ function Teams() {
                 <p>Try another team name or filter.</p>
 
                 <button type="button" onClick={resetFilters}>
-                  Clear Filters
+                  <FontAwesomeIcon icon={faRotate} /> Clear Filters
                 </button>
               </div>
             )}
@@ -462,6 +498,15 @@ function Teams() {
             style={modalBox}
             onClick={e => e.stopPropagation()}
           >
+            <button
+              type="button"
+              style={closeButton}
+              onClick={() => !saving && setShowForm(false)}
+              disabled={saving}
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </button>
+
             <h2>
               {editingTeam ? 'Edit Team' : 'Add New Team'}
             </h2>
@@ -482,6 +527,7 @@ function Teams() {
                 value={formData.short}
                 onChange={handleChange}
                 placeholder="Example: CSK"
+                maxLength={5}
                 required
               />
 
@@ -513,13 +559,13 @@ function Teams() {
                 required
               />
 
-              <label>Team Emoji</label>
-              <input
-                name="emoji"
-                value={formData.emoji}
-                onChange={handleChange}
-                required
-              />
+              <div className="team-logo-preview">
+                <span>Team Logo Preview</span>
+                <TeamLogo short={formData.short.trim().toUpperCase()} />
+                <small>
+                  Logo is displayed automatically based on the team short name.
+                </small>
+              </div>
 
               <div style={buttonGroup}>
                 <button type="submit" disabled={saving}>
@@ -553,10 +599,16 @@ function Teams() {
             style={modalBox}
             onClick={e => e.stopPropagation()}
           >
+            <button
+              type="button"
+              style={closeButton}
+              onClick={() => setSelectedTeam(null)}
+            >
+              <FontAwesomeIcon icon={faXmark} />
+            </button>
+
             <div style={{ textAlign: 'center' }}>
-              <h1 style={{ fontSize: '55px' }}>
-                {selectedTeam.emoji}
-              </h1>
+              <TeamLogo short={selectedTeam.short} large />
 
               <h2>{selectedTeam.name}</h2>
               <p>{selectedTeam.short}</p>
@@ -571,14 +623,16 @@ function Teams() {
             <p><strong>Short Name:</strong> {selectedTeam.short}</p>
             <p><strong>City:</strong> {selectedTeam.city}</p>
             <p><strong>Home Ground:</strong> {selectedTeam.ground}</p>
-            <p><strong>IPL Titles:</strong> {selectedTeam.titles}</p>
+            <p>
+              <strong>IPL Titles:</strong> {selectedTeam.titles}
+            </p>
 
             <div style={buttonGroup}>
               <button
                 type="button"
                 onClick={() => handleEditTeam(selectedTeam)}
               >
-                ✏️ Edit Team
+                <FontAwesomeIcon icon={faPen} /> Edit Team
               </button>
 
               <button
@@ -615,6 +669,7 @@ const modalBox = {
   maxWidth: '480px',
   maxHeight: '85vh',
   overflowY: 'auto',
+  position: 'relative',
 }
 
 const buttonGroup = {
@@ -622,6 +677,17 @@ const buttonGroup = {
   gap: '10px',
   marginTop: '20px',
   flexWrap: 'wrap',
+}
+
+const closeButton = {
+  position: 'absolute',
+  top: '15px',
+  right: '15px',
+  border: 'none',
+  background: 'transparent',
+  color: 'white',
+  fontSize: '20px',
+  cursor: 'pointer',
 }
 
 export default Teams

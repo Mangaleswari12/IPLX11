@@ -9,6 +9,13 @@ import {
 } from 'recharts'
 import { useParams, Link } from 'react-router-dom'
 import { usePlayers } from '../context/PlayerContext'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faChartColumn,
+  faBaseballBatBall,
+  faFire,
+  faBullseye
+} from '@fortawesome/free-solid-svg-icons'
 
 function formatLabel(key) {
   return key
@@ -120,7 +127,7 @@ function SeasonStats({ seasonStats = [] }) {
         </div>
       ) : (
         <div className="season-empty-state">
-          <span>📊</span>
+          <span><FontAwesomeIcon icon={faChartColumn} /></span>
           <h3>Season Statistics Coming Soon</h3>
           <p>
             Verified season-wise IPL performance data will be
@@ -161,10 +168,10 @@ function PlayerProfile() {
 
   const careerSummary = iplBatting
     ? [
-        { label: 'IPL Matches', value: iplBatting.matches, icon: '🏏' },
-        { label: 'IPL Runs', value: iplBatting.runs, icon: '🔥' },
-        { label: 'Batting Average', value: iplBatting.average, icon: '📊' },
-        { label: 'Centuries', value: iplBatting.hundreds, icon: '💯' },
+        { label: 'IPL Matches', value: iplBatting.matches, icon: faBaseballBatBall },
+        { label: 'IPL Runs', value: iplBatting.runs, icon: faFire },
+        { label: 'Batting Average', value: iplBatting.average, icon: faChartColumn },
+        { label: 'Centuries', value: iplBatting.hundreds, icon: faBullseye },
       ]
     : []
 
@@ -221,7 +228,9 @@ function PlayerProfile() {
           <div className="profile-overview-grid">
             {careerSummary.map((item) => (
               <div className="profile-overview-card" key={item.label}>
-                <span>{item.icon}</span>
+                <span>
+                  <FontAwesomeIcon icon={item.icon} />
+                </span>
                 <h2>
                   {typeof item.value === 'number'
                     ? item.value.toLocaleString('en-IN')

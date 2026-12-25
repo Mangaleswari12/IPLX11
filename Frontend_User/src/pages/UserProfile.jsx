@@ -1,5 +1,13 @@
 import { useState, useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faUser,
+  faCamera,
+  faPen,
+  faFloppyDisk,
+  faBaseballBatBall
+} from '@fortawesome/free-solid-svg-icons'
 
 const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000'
 
@@ -472,7 +480,9 @@ function UserProfile() {
   if (!currentUser) {
     return (
       <div className="profile-not-logged">
-        <span>👤</span>
+        <span>
+          <FontAwesomeIcon icon={faUser} />
+        </span>
         <h2>Please Login</h2>
         <p>You need to login to view your profile.</p>
         <Link to="/login">Go to Login →</Link>
@@ -496,7 +506,9 @@ function UserProfile() {
           <p>Manage your personal details and cricket preferences.</p>
         </div>
 
-        <span className="user-profile-header-icon">👤</span>
+        <span className="user-profile-header-icon">
+          <FontAwesomeIcon icon={faUser} />
+        </span>
       </div>
 
       <div className="user-profile-card">
@@ -526,7 +538,13 @@ function UserProfile() {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={imageLoading}
                 >
-                  {imageLoading ? 'Uploading...' : '📷 Change Photo'}
+                  {imageLoading ? (
+                    'Uploading...'
+                  ) : (
+                    <>
+                      <FontAwesomeIcon icon={faCamera} /> Change Photo
+                    </>
+                  )}
                 </button>
 
                 {profileImageUrl && (
@@ -579,7 +597,13 @@ function UserProfile() {
               }}
               type="button"
             >
-              {editMode ? 'Cancel' : '✏️ Edit Profile'}
+              {editMode ? (
+                'Cancel'
+              ) : (
+                <>
+                  <FontAwesomeIcon icon={faPen} /> Edit Profile
+                </>
+              )}
             </button>
 
             {editMode && (
@@ -589,7 +613,13 @@ function UserProfile() {
                 className="user-profile-save-btn"
                 disabled={saving}
               >
-                {saving ? 'SAVING...' : '💾 Save Changes'}
+                {saving ? (
+                  'SAVING...'
+                ) : (
+                  <>
+                    <FontAwesomeIcon icon={faFloppyDisk} /> Save Changes
+                  </>
+                )}
               </button>
             )}
 
@@ -836,7 +866,7 @@ function UserProfile() {
               {favouritePlayers.length > 0 ? (
                 favouritePlayers.map(player => (
                   <span key={player}>
-                    🏏 {player}
+                    <FontAwesomeIcon icon={faBaseballBatBall} /> {player}
                   </span>
                 ))
               ) : (

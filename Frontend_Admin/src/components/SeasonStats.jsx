@@ -1,3 +1,8 @@
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import {
+  faChartLine
+} from '@fortawesome/free-solid-svg-icons'
+
 function SeasonStats({ seasonStats = [] }) {
   if (!seasonStats || seasonStats.length === 0) {
     return (
@@ -8,7 +13,13 @@ function SeasonStats({ seasonStats = [] }) {
         </div>
 
         <div className="season-empty-state">
+          <FontAwesomeIcon
+            icon={faChartLine}
+            className="season-empty-icon"
+          />
+
           <h3>Season Statistics Coming Soon</h3>
+
           <p>
             Verified season-wise performance data will be displayed here.
           </p>
