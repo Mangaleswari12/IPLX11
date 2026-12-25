@@ -37,6 +37,13 @@
   --muted-light: #64748b;
 
   --radius: 12px;
+  --bg: var(--dark-bg);
+--surface: var(--dark-surface);
+--surface-soft: var(--dark-card);
+--card: var(--dark-card);
+--text: var(--text-dark);
+--muted: var(--muted-dark);
+--border: var(--dark-border);
   --transition: 0.25s ease;
 }
 
@@ -111,6 +118,17 @@ body.dark-theme {
 body.light-theme {
   background: var(--light-bg);
   color: var(--text-light);
+}
+/* LIGHT THEME VARIABLE COMPATIBILITY */
+
+body.light-theme {
+  --bg: var(--light-bg);
+  --surface: var(--light-surface);
+  --surface-soft: var(--light-card);
+  --card: var(--light-card);
+  --text: var(--text-light);
+  --muted: var(--muted-light);
+  --border: var(--light-border);
 }
 
 /* ================================
