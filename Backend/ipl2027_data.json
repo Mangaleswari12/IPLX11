@@ -1,0 +1,589 @@
+{
+  "retainedPlayers": [
+    {
+      "team": "CSK",
+      "players": [
+        "Akeal Hosein*",
+        "Anshul Kamboj",
+        "Ayush Mhatre",
+        "Dewald Brevis*",
+        "Gurjapneet Singh",
+        "Jack Edwards* (T)",
+        "Jamie Overton*",
+        "Kartik Sharma",
+        "Liam Livingstone* (T)",
+        "Mukesh Choudhary",
+        "Noor Ahmad*",
+        "Rahul Chahar",
+        "Ramakrishna Ghosh",
+        "Ruturaj Gaikwad",
+        "Sanju Samson",
+        "Sarfaraz Khan",
+        "Shivam Dube",
+        "Shreyas Gopal",
+        "Urvil Patel"
+      ]
+    },
+    {
+      "team": "DC",
+      "players": [
+        "Ashutosh Sharma",
+        "Auqib Dar",
+        "Axar Patel",
+        "David Miller*",
+        "KL Rahul",
+        "Kyle Jamieson*",
+        "Lungisani Ngidi*",
+        "Madhav Tiwari",
+        "Mukesh Kumar",
+        "Prithvi Shaw",
+        "Rishabh Pant (T)",
+        "Sameer Rizvi",
+        "Tripurana Vijay",
+        "Tristan Stubbs*",
+        "Vipraj Nigam",
+        "Zeeshan Ansari (T)"
+      ]
+    },
+    {
+      "team": "GT",
+      "players": [
+        "Luke Wood*",
+        "Prithvi Raj",
+        "Anuj Rawat",
+        "Ashok Sharma",
+        "Glenn Phillips*",
+        "Gurnoor Singh Brar",
+        "Harshal Patel (T)",
+        "Jason Holder*",
+        "Jayant Yadav",
+        "Jos Buttler*",
+        "Kagiso Rabada*",
+        "Kumar Kushagra",
+        "Manav Suthar",
+        "Mohammad Siraj",
+        "Mohd. Arshad Khan",
+        "Nishant Sindhu",
+        "Prasidh Krishna",
+        "R. Sai Kishore",
+        "Rahul Tewatia",
+        "Rashid Khan*",
+        "Sai Sudharsan",
+        "Shubman Gill",
+        "Tom Banton*",
+        "Washington Sundar"
+      ]
+    },
+    {
+      "team": "KKR",
+      "players": [
+        "Angkrish Raghuvanshi",
+        "Anukul Roy",
+        "Cameron Green*",
+        "Finn Allen*",
+        "Harshit Rana",
+        "Kartik Tyagi",
+        "Manish Pandey",
+        "Prashant Solanki",
+        "Ramandeep Singh",
+        "Rinku Singh",
+        "Rovman Powell*",
+        "Sarthak Ranjan",
+        "Saurabh Dubey",
+        "Sunil Narine*",
+        "Tim Seifert*",
+        "Vaibhav Arora",
+        "Varun Chakaravarthy"
+      ]
+    },
+    {
+      "team": "LSG",
+      "players": [
+        "Abdul Samad",
+        "Aiden Markram*",
+        "Akash Singh",
+        "Akshat Raghuwanshi",
+        "Arjun Tendulkar",
+        "Arshin Kulkarni",
+        "Ayush Badoni",
+        "Digvesh Rathi",
+        "Josh Inglis*",
+        "Kuldeep Yadav (T)",
+        "Mayank Yadav",
+        "Mitchell Marsh*",
+        "Mohsin Khan",
+        "Mukul Choudhary",
+        "Nicholas Pooran*",
+        "Prince Yadav",
+        "Sam Curran* (T)",
+        "Shahbaz Ahmed"
+      ]
+    },
+    {
+      "team": "MI",
+      "players": [
+        "Arshdeep Singh (T)",
+        "Ashwani Kumar",
+        "Corbin Bosch*",
+        "Jasprit Bumrah",
+        "Mitchell Santner*",
+        "Naman Dhir",
+        "Quinton de Kock*",
+        "Raghu Sharma",
+        "Raj Angad Bawa",
+        "Rohit Sharma",
+        "Ryan Rickelton*",
+        "Shardul Thakur",
+        "Sherfane Rutherford*",
+        "Suryakumar Yadav",
+        "Tilak Varma",
+        "Will Jacks*"
+      ]
+    },
+    {
+      "team": "PBKS",
+      "players": [
+        "Azmatullah Omarzai*",
+        "Ben Dwarshuis*",
+        "Cooper Connolly*",
+        "Hardik Pandya (T)",
+        "Harnoor Pannu",
+        "Harpreet Brar",
+        "Marco Jansen*",
+        "Marcus Stoinis*",
+        "Musheer Khan",
+        "Prabhsimran Singh",
+        "Priyansh Arya",
+        "Shashank Singh",
+        "Shreyas Iyer",
+        "Suryansh Shedge",
+        "Vishnu Vinod",
+        "Vyshak Vijaykumar",
+        "Xavier Bartlett*",
+        "Yash Thakur",
+        "Yuzvendra Chahal"
+      ]
+    },
+    {
+      "team": "RR",
+      "players": [
+        "Aman Rao Perala",
+        "Brijesh Sharma",
+        "Dasun Shanaka*",
+        "Dhruv Jurel",
+        "Donovan Ferreira*",
+        "Jofra Archer*",
+        "Lhuan-dre Pretorius*",
+        "Manimaran Siddharth (T)",
+        "Mohammed Shami (T)",
+        "Nandre Burger*",
+        "Ravi Bishnoi",
+        "Ravindra Jadeja",
+        "Riyan Parag",
+        "Sandeep Sharma",
+        "Shubham Dubey",
+        "Sushant Mishra",
+        "Vaibhav Sooryavanshi",
+        "Yash Raj Punja",
+        "Yashasvi Jaiswal",
+        "Emanjot Singh Chahal"
+      ]
+    },
+    {
+      "team": "RCB",
+      "players": [
+        "Abhinandan Singh",
+        "Bhuvneshwar Kumar",
+        "Devdutt Padikkal",
+        "Jacob Duffy*",
+        "Jitesh Sharma",
+        "Jordan Cox*",
+        "Josh Hazlewood*",
+        "Kanishk Chouhan",
+        "Krunal Pandya",
+        "Nuwan Thushara*",
+        "Phil Salt*",
+        "Rajat Patidar",
+        "Rasikh Dar",
+        "Romario Shepherd*",
+        "Suyash Sharma",
+        "Tim David*",
+        "Venkatesh Iyer",
+        "Vicky Ostwal",
+        "Virat Kohli",
+        "Yash Dayal",
+        "Swapnil Singh"
+      ]
+    },
+    {
+      "team": "SRH",
+      "players": [
+        "Abhishek Sharma",
+        "Aniket Verma",
+        "Brydon Carse*",
+        "Eshan Malinga*",
+        "Harsh Dubey",
+        "Heinrich Klaasen*",
+        "Ishan Kishan",
+        "Khaleel Ahmed (T)",
+        "Krains Fuletra",
+        "Nathan Ellis* (T)",
+        "Nitish Kumar Reddy",
+        "Pat Cummins*",
+        "Praful Hinge",
+        "Sakib Hussain",
+        "Salil Arora",
+        "Shivang Kumar",
+        "Smaran Ravichandran",
+        "T. Natarajan (T)"
+      ]
+    }
+  ],
+  "releasedPlayers": [
+    {
+      "team": "CSK",
+      "players": [
+        "Akash Madhwal",
+        "Aman Khan",
+        "Dian Forrester*",
+        "Kuldip Yadav",
+        "Macneil Noronha",
+        "Matt Henry*",
+        "Matthew Short*",
+        "MS Dhoni",
+        "Prashant Veer",
+        "Spencer Johnson*",
+        "Zak Foulkes*"
+      ]
+    },
+    {
+      "team": "DC",
+      "players": [
+        "Abhishek Porel",
+        "Ajay Mandal",
+        "Dusmantha Chameera*",
+        "Karun Nair",
+        "Mitchell Starc*",
+        "Nitish Rana",
+        "Pathum Nissanka*",
+        "Rehan Ahmed*",
+        "Sahil Parakh"
+      ]
+    },
+    {
+      "team": "GT",
+      "players": [
+        "Connor Esterhuizen*",
+        "Luke Wood*",
+        "Ishant Sharma",
+        "Kulwant Khejroliya",
+        "Prithviraj Yarra",
+        "Shahrukh Khan"
+      ]
+    },
+    {
+      "team": "KKR",
+      "players": [
+        "Ajinkya Rahane",
+        "Akash Deep",
+        "Blessing Muzarabani*",
+        "Daksh Kamra",
+        "Luvnith Sisodia",
+        "Matheesha Pathirana*",
+        "Mustafizur Rahman*",
+        "Navdeep Saini",
+        "Rachin Ravindra*",
+        "Rahul Tripathi",
+        "Tejasvi Singh",
+        "Umran Malik"
+      ]
+    },
+    {
+      "team": "LSG",
+      "players": [
+        "Anrich Nortje*",
+        "Avesh Khan",
+        "George Linde",
+        "Himat Singh",
+        "Matthew Breetzke*",
+        "Naman Tiwari",
+        "Wanindu Hasaranga*"
+      ]
+    },
+    {
+      "team": "MI",
+      "players": [
+        "AM Ghazanfar*",
+        "Atharva Ankolekar",
+        "Danish Malewar",
+        "Deepak Chahar",
+        "Keshav Maharaj*",
+        "Krish Bhagat",
+        "Mahipal Lamror",
+        "Mayank Markande",
+        "Mayank Rawat",
+        "Mohammad Izhar",
+        "Robin Minz",
+        "Ruchit Ahir",
+        "Trent Boult*"
+      ]
+    },
+    {
+      "team": "PBKS",
+      "players": [
+        "Lockie Ferguson*",
+        "Mitch Owen*",
+        "Nehal Wadhera",
+        "Pravin Dubey",
+        "Pyla Avinash",
+        "Vishal Nishad"
+      ]
+    },
+    {
+      "team": "RR",
+      "players": [
+        "Adam Milne*",
+        "Emanjot Chahal",
+        "Kuldeep Sen",
+        "Kwena Maphaka*",
+        "Ravi Singh",
+        "Shimron Hetmyer*",
+        "Tushar Deshpande",
+        "Vignesh Puthur",
+        "Yudhvir Charak"
+      ]
+    },
+    {
+      "team": "RCB",
+      "players": [
+        "Jacob Bethell*",
+        "Mangesh Yadav",
+        "Richard Gleeson*",
+        "Satvik Deswal",
+        "Swapnil Singh",
+        "Vihaan Malhotra"
+      ]
+    },
+    {
+      "team": "SRH",
+      "players": [
+        "Amit Kumar",
+        "David Payne*",
+        "Dilshan Madushanka*",
+        "Gerald Coetzee*",
+        "Jaydev Unadkat",
+        "Kamindu Mendis*",
+        "Onkar Tarmale",
+        "R.S. Ambrish",
+        "Shivam Mavi",
+        "Travis Head*"
+      ]
+    }
+  ],
+  "teamPurse": [
+    {
+      "team": "CSK",
+      "spent": 110.65,
+      "remaining": 19.35,
+      "retained": 19,
+      "overseas": 6,
+      "slots": 0,
+      "overseasSlots": 2
+    },
+    {
+      "team": "DC",
+      "spent": 127.3,
+      "remaining": 2.7,
+      "retained": 16,
+      "overseas": 7,
+      "slots": 0,
+      "overseasSlots": 1
+    },
+    {
+      "team": "GT",
+      "spent": 124.75,
+      "remaining": 5.25,
+      "retained": 22,
+      "overseas": 7,
+      "slots": 0,
+      "overseasSlots": 1
+    },
+    {
+      "team": "KKR",
+      "spent": 119.75,
+      "remaining": 10.25,
+      "retained": 17,
+      "overseas": 8,
+      "slots": 0,
+      "overseasSlots": 0
+    },
+    {
+      "team": "LSG",
+      "spent": 113.2,
+      "remaining": 16.8,
+      "retained": 18,
+      "overseas": 6,
+      "slots": 0,
+      "overseasSlots": 2
+    },
+    {
+      "team": "MI",
+      "spent": 129.85,
+      "remaining": 0.15,
+      "retained": 16,
+      "overseas": 7,
+      "slots": 1,
+      "overseasSlots": 1
+    },
+    {
+      "team": "PBKS",
+      "spent": 118.05,
+      "remaining": 11.95,
+      "retained": 19,
+      "overseas": 8,
+      "slots": 0,
+      "overseasSlots": 0
+    },
+    {
+      "team": "RR",
+      "spent": 128.65,
+      "remaining": 1.35,
+      "retained": 19,
+      "overseas": 8,
+      "slots": 0,
+      "overseasSlots": 0
+    },
+    {
+      "team": "RCB",
+      "spent": 120.35,
+      "remaining": 9.65,
+      "retained": 20,
+      "overseas": 8,
+      "slots": 0,
+      "overseasSlots": 0
+    },
+    {
+      "team": "SRH",
+      "spent": 119.4,
+      "remaining": 10.6,
+      "retained": 18,
+      "overseas": 8,
+      "slots": 0,
+      "overseasSlots": 0
+    }
+  ],
+  "trades": [
+    {
+      "id": 1,
+      "player": "Rishabh Pant",
+      "from": "LSG",
+      "to": "DC",
+      "date": "23 June 2026"
+    },
+    {
+      "id": 2,
+      "player": "Kuldeep Yadav",
+      "from": "DC",
+      "to": "LSG",
+      "date": "23 June 2026"
+    },
+    {
+      "id": 3,
+      "player": "T. Natarajan",
+      "from": "DC",
+      "to": "SRH",
+      "date": "14 October 2026"
+    },
+    {
+      "id": 4,
+      "player": "Zeeshan Ansari",
+      "from": "SRH",
+      "to": "DC",
+      "date": "14 October 2026"
+    },
+    {
+      "id": 5,
+      "player": "Liam Livingstone",
+      "from": "SRH",
+      "to": "CSK",
+      "date": "5 November 2026"
+    },
+    {
+      "id": 6,
+      "player": "Jack Edwards",
+      "from": "SRH",
+      "to": "CSK",
+      "date": "5 November 2026"
+    },
+    {
+      "id": 7,
+      "player": "Khaleel Ahmed",
+      "from": "CSK",
+      "to": "SRH",
+      "date": "5 November 2026"
+    },
+    {
+      "id": 8,
+      "player": "Nathan Ellis",
+      "from": "CSK",
+      "to": "SRH",
+      "date": "5 November 2026"
+    },
+    {
+      "id": 9,
+      "player": "Hardik Pandya",
+      "from": "MI",
+      "to": "PBKS",
+      "date": "11 November 2026"
+    },
+    {
+      "id": 10,
+      "player": "Arshdeep Singh",
+      "from": "PBKS",
+      "to": "MI",
+      "date": "11 November 2026"
+    },
+    {
+      "id": 11,
+      "player": "Harshal Patel",
+      "from": "SRH",
+      "to": "GT",
+      "date": "17 November 2026"
+    },
+    {
+      "id": 12,
+      "player": "Mohammed Shami",
+      "from": "LSG",
+      "to": "RR",
+      "date": "17 November 2026"
+    },
+    {
+      "id": 13,
+      "player": "M. Siddharth",
+      "from": "LSG",
+      "to": "RR",
+      "date": "17 November 2026"
+    },
+    {
+      "id": 14,
+      "player": "Sam Curran",
+      "from": "RR",
+      "to": "LSG",
+      "date": "17 November 2026"
+    },
+    {
+      "id": 15,
+      "player": "Suryansh Shedge",
+      "from": "PBKS",
+      "to": "GT",
+      "date": "9 December 2026"
+    },
+    {
+      "id": 16,
+      "player": "Gurnoor Singh Brar",
+      "from": "GT",
+      "to": "PBKS",
+      "date": "9 December 2026"
+    }
+  ]
+}
