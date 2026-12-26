@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react'
 import { Outlet, useLocation, Navigate } from 'react-router-dom'
 import Sidebar from '../components/Sidebar'
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
+import { faSun, faMoon } from '@fortawesome/free-solid-svg-icons'
 
 function DashboardLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
@@ -105,7 +107,7 @@ function DashboardLayout() {
           <h2>
             IPLX<span>11</span>
           </h2>
-
+{/* 
           <button
             className="theme-icon"
             onClick={toggleTheme}
@@ -113,7 +115,15 @@ function DashboardLayout() {
             type="button"
           >
             {theme === 'dark' ? '☀️' : '🌙'}
-          </button>
+          </button> */}
+          <button
+  className="theme-icon"
+  onClick={toggleTheme}
+  title="Change Theme"
+  type="button"
+>
+  <FontAwesomeIcon icon={theme === 'dark' ? faSun : faMoon} />
+</button>
         </header>
 
         <Outlet />

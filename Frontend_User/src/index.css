@@ -5882,7 +5882,71 @@ body.light-theme .comparison-row span {
   font-weight: 950;
   color: rgba(255,255,255,0.035);
 }
+/* HOME HERO - LIGHT THEME */
 
+body.light-theme .iplx-home-ball {
+  background: linear-gradient(145deg, #ffffff, #e9eef8);
+  /* border: 1px solid rgba(255, 201, 40, 0.5); */
+  /* box-shadow: */
+  border: 2px solid #f5bd16;
+
+  box-shadow:
+  0 0 18px rgba(245, 189, 22, 0.35),
+  0 0 45px rgba(245, 189, 22, 0.22),
+  inset 0 0 35px rgba(0, 0, 0, 0.03);
+}
+
+body.light-theme .iplx-home-floating-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .iplx-home-floating-card strong {
+  color: #202b40;
+}
+
+body.light-theme .iplx-home-floating-card small {
+  color: #64748b;
+}
+body.light-theme .iplx-home-hero-number {
+  color: rgba(245, 189, 22, 0.22);
+}
+body.light .iplx-home-ball {
+  background: linear-gradient(145deg, #ffffff, #e9eef8);
+  border: 2px solid #f5bd16;
+  box-shadow:
+    0 0 18px rgba(245, 189, 22, 0.35),
+    0 0 45px rgba(245, 189, 22, 0.22),
+    inset 0 0 35px rgba(0, 0, 0, 0.03);
+}
+
+body.light .iplx-home-floating-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+body.light .iplx-home-floating-card strong {
+  color: #202b40;
+}
+
+body.light .iplx-home-floating-card small {
+  color: #64748b;
+}
+
+body.light .iplx-home-hero-number {
+  color: rgba(245, 189, 22, 0.22);
+}
+body.light .iplx-home-hero-number,
+body.light-theme .iplx-home-hero-number {
+  color: rgba(245, 189, 22, 0.75) !important;
+  opacity: 1 !important;
+  -webkit-text-fill-color: #f5bd16 !important;
+}
+/* body.light-theme .iplx-home-hero-number {
+  color: rgba(32, 43, 64, 0.05);
+} */
 /* =========================================
    STATISTICS
 ========================================= */
@@ -11755,6 +11819,47 @@ body.light-theme {
     min-width: 0;
   }
 }
+/* NEWS CAROUSEL - LIGHT THEME */
+
+body.light .iplx-news-carousel,
+body.light-theme .iplx-news-carousel {
+  background: #ffffff !important;
+  color: #202b40;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+body.light .iplx-news-text h2,
+body.light-theme .iplx-news-text h2 {
+  color: #202b40;
+}
+
+body.light .iplx-news-text p,
+body.light-theme .iplx-news-text p {
+  color: #64748b;
+}
+
+body.light .iplx-news-watermark,
+body.light-theme .iplx-news-watermark {
+  color: rgba(245, 189, 22, 0.18);
+}
+
+body.light .iplx-news-arrows button,
+body.light-theme .iplx-news-arrows button {
+  background: #f1f5f9;
+  color: #202b40;
+  border-color: #e2e8f0;
+}
+
+body.light .iplx-news-dots button,
+body.light-theme .iplx-news-dots button {
+  background: #cbd5e1;
+}
+
+body.light .iplx-news-dots button.active,
+body.light-theme .iplx-news-dots button.active {
+  background: #f5c542;
+}
 /* =========================================
    PLAYERS SEARCH INPUT FIX
 ========================================= */
@@ -11899,4 +12004,89 @@ body.light-theme .player-filters .players-search svg {
     min-width: 0;
     flex: 1 1 100%;
   }
+}
+/* THEME TOGGLE BUTTON */
+
+.theme-icon {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin-left: auto;
+  border: 1px solid #35445d;
+  border-radius: 50%;
+
+  background: #202e46;
+  color: #f5c542;
+
+  font-size: 19px;
+  cursor: pointer;
+
+  transition: all 0.3s ease;
+}
+
+.theme-icon:hover {
+  transform: rotate(20deg);
+  background: #35445d;
+}
+
+/* LIGHT THEME */
+
+body.light-theme .theme-icon {
+  background: #ffffff;
+  color: #e5a900;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+body.light-theme .theme-icon:hover {
+  background: #fff7db;
+  box-shadow: 0 0 12px rgba(245, 197, 66, 0.25);
+}
+
+/* ICON ANIMATION */
+
+.theme-icon svg {
+  transition: transform 0.3s ease;
+}
+
+.theme-icon:hover svg {
+  transform: scale(1.15);
+}
+/* MINIMAL THEME TOGGLE */
+
+.theme-icon {
+  width: auto;
+  height: auto;
+  margin-left: auto;
+  padding: 5px;
+
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  border-radius: 0;
+
+  color: #f5c542;
+  font-size: 21px;
+  cursor: pointer;
+
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.theme-icon:hover {
+  background: transparent !important;
+  transform: rotate(20deg) scale(1.15);
+}
+
+body.light-theme .theme-icon {
+  color: #e5a900;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.theme-icon svg {
+  transition: transform 0.3s ease;
 }
